@@ -1,0 +1,3547 @@
+<!DOCTYPE html>
+<html lang="fi" data-theme="pergamentti">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maailman uskontojen sukupuut — Historiallinen atlas</title>
+  <meta name="description" content="Interaktiivinen museoatlas maailman uskontojen sukupuista, historiallisesta leviämisestä, aikajanoista, vertailusta ja kulttuurivaikutuksista." />
+  <meta property="og:title" content="Maailman uskontojen sukupuut — Historiallinen atlas" />
+  <meta property="og:description" content="Tutki 46 uskontoperinnettä viidessä sukupuussa, animoidulla maailmankartalla ja aikaleikkurilla." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%232a2118' stroke='%23d4a853' stroke-width='3'/%3E%3Cpath d='M32 10 L37 27 L54 32 L37 37 L32 54 L27 37 L10 32 L27 27 Z' fill='%23d4a853'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f6f0e2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & DUAL THEMES (PERGAMENTTI & YÖTAIVAS)
+       ========================================================================= */
+    :root, [data-theme="pergamentti"] {
+      --bg-page: #f6f0e2;
+      --bg-surface: #fcf8ef;
+      --bg-surface-2: #ede3cf;
+      --bg-canvas: #f9f3e6;
+      --bg-header: rgba(246, 240, 226, 0.94);
+      --ink-primary: #2a2118;
+      --ink-secondary: #5c4b39;
+      --ink-muted: #82705b;
+      --border-soft: #d7c5a5;
+      --border-gold: #b5832e;
+      --accent-gold: #b5832e;
+      --accent-gold-bright: #d49e3a;
+      --shadow-card: 0 8px 28px rgba(42, 33, 24, 0.08);
+      --ocean-start: #f2e7d0;
+      --ocean-end: #e2d1b1;
+      --land-fill: #d8c39d;
+      --land-stroke: #947c54;
+
+      /* Botanical & Earthy Branch Colors */
+      --c-africa: #b87c1e;
+      --c-abrahamic: #2e6b4a;
+      --c-dharmic: #c96f1e;
+      --c-eastasia: #ab3b2e;
+      --c-extinct: #756357;
+      --c-mesoamerica: #1f7370;
+      --c-andes: #733e78;
+      --c-oceania: #275687;
+      --c-modern: #63538f;
+      --c-root: #4a3828;
+    }
+
+    [data-theme="yotaivas"] {
+      --bg-page: #0f141e;
+      --bg-surface: #161d2b;
+      --bg-surface-2: #1f293c;
+      --bg-canvas: #111722;
+      --bg-header: rgba(15, 20, 30, 0.94);
+      --ink-primary: #efe8d8;
+      --ink-secondary: #c4b59b;
+      --ink-muted: #8b8274;
+      --border-soft: #2a364d;
+      --border-gold: #9e7b3c;
+      --accent-gold: #d4a853;
+      --accent-gold-bright: #f2cb72;
+      --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.45);
+      --ocean-start: #141f31;
+      --ocean-end: #0c1320;
+      --land-fill: #27364f;
+      --land-stroke: #5b7094;
+
+      --c-africa: #e3a73b;
+      --c-abrahamic: #4fa172;
+      --c-dharmic: #eb9638;
+      --c-eastasia: #d95a4a;
+      --c-extinct: #9e8a7c;
+      --c-mesoamerica: #39a8a4;
+      --c-andes: #a868ad;
+      --c-oceania: #4c89c9;
+      --c-modern: #9380c9;
+      --c-root: #7a6048;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(212, 168, 83, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(181, 131, 46, 0.08) 0%, transparent 50%);
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Cinzel', Georgia, 'Palatino Linotype', serif;
+      letter-spacing: 0.02em;
+    }
+
+    .font-serif {
+      font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-surface-2); }
+    ::-webkit-scrollbar-thumb { background: var(--border-gold); border-radius: 4px; }
+
+    /* =========================================================================
+       2. LAYOUT, HEADER & GLOBAL SEARCH
+       ========================================================================= */
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .atlas-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .atlas-card-ornate {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      box-shadow: inset 0 0 0 3px var(--bg-surface), inset 0 0 0 4px rgba(181, 131, 46, 0.28), var(--shadow-card);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--border-gold);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .brand h1 { font-size: 1.08rem; font-weight: 700; line-height: 1.2; }
+    .brand p { font-size: 0.78rem; color: var(--ink-secondary); font-style: italic; }
+
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Global Instant Search */
+    .search-wrap {
+      position: relative;
+      min-width: 230px;
+      flex: 1;
+      max-width: 310px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 7px 12px 7px 32px;
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--accent-gold); }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 80;
+      display: none;
+    }
+    .search-dropdown.open { display: block; }
+
+    .search-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 9px 12px;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--bg-surface-2); }
+    .search-item-title { font-size: 0.82rem; font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+    .search-item-sub { font-size: 0.72rem; color: var(--ink-muted); }
+
+    /* Nav Tabs */
+    .header-nav-bar {
+      border-top: 1px solid var(--border-soft);
+      padding: 7px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-primary);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { background: var(--bg-surface-2); }
+    .tab-btn.active {
+      background: var(--ink-primary);
+      color: var(--bg-page);
+      border-color: var(--border-gold);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border-gold);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .theme-btn:hover { background: var(--bg-surface-2); }
+
+    /* Legend */
+    .legend-bar {
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 7px 0;
+    }
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Sections */
+    main { padding: 18px 0 44px; }
+    .view-section { display: none; animation: fadeIn 0.22s ease; }
+    .view-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Controls */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .btn-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .btn-seg {
+      border: none;
+      background: transparent;
+      color: var(--ink-primary);
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-seg:hover { background: var(--bg-surface); }
+    .btn-seg.active { background: var(--ink-primary); color: var(--bg-page); }
+
+    .btn-primary {
+      background: var(--ink-primary);
+      color: var(--bg-page);
+      border: 1px solid var(--border-gold);
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-soft);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--accent-gold); background: var(--bg-surface-2); }
+
+    .pill-btn {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface-2);
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill-btn:hover, .pill-btn.active {
+      background: var(--accent-gold);
+      color: #fff;
+      border-color: var(--accent-gold);
+    }
+
+    select.atlas-select {
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    select.atlas-select:focus { border-color: var(--accent-gold); }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 9px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-soft);
+    }
+
+    input[type="range"].atlas-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].atlas-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      border: 3px solid var(--bg-surface);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* =========================================================================
+       3. VIEW 1: TREE CANVAS
+       ========================================================================= */
+    .tree-canvas-wrap {
+      position: relative;
+      height: 690px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      cursor: grab;
+      user-select: none;
+    }
+    .tree-canvas-wrap:active { cursor: grabbing; }
+
+    .canvas-hint {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 10;
+      background: var(--bg-header);
+      border: 1px solid var(--border-soft);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      pointer-events: none;
+    }
+
+    .tree-node { cursor: pointer; transition: opacity 0.22s ease; }
+    .tree-node:hover .node-box { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28)); stroke-width: 2.8px; }
+    .tree-edge { transition: stroke-opacity 0.22s ease, stroke-width 0.22s ease; }
+    .dimmed { opacity: 0.14 !important; }
+    .edge-highlight { stroke-opacity: 1 !important; stroke-width: 3.5px !important; }
+
+    @keyframes dashMove {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .influence-arc {
+      stroke-dasharray: 6 5;
+      animation: dashMove 2.2s linear infinite;
+      cursor: pointer;
+      transition: opacity 0.22s ease;
+    }
+
+    /* =========================================================================
+       4. VIEW 2: WORLD MAP
+       ========================================================================= */
+    .map-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .map-grid { grid-template-columns: 2.1fr 1fr; }
+    }
+
+    @keyframes pulseHalo {
+      0%, 100% { r: 14; opacity: 0.28; }
+      50% { r: 21; opacity: 0.1; }
+    }
+    .origin-pulse { animation: pulseHalo 2.6s ease-in-out infinite; }
+    .route-animated { stroke-dasharray: 7 5; animation: dashMove 1.4s linear infinite; }
+
+    .map-panel { padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .route-list { display: flex; flex-direction: column; gap: 6px; max-height: 240px; overflow-y: auto; padding-right: 4px; }
+    .route-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .route-item-btn:hover { border-color: var(--accent-gold); background: var(--bg-surface-2); }
+
+    /* =========================================================================
+       5. VIEW 3: TIMELINE & WORLD SNAPSHOT SLICER
+       ========================================================================= */
+    .tl-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1120px) {
+      .tl-layout { grid-template-columns: 2.3fr 1fr; }
+    }
+
+    .timeline-scroll { overflow-x: auto; padding: 16px; }
+    .timeline-inner { min-width: 780px; position: relative; }
+
+    .tl-group-header {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      padding: 10px 0 5px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-top: 6px;
+    }
+
+    .tl-row {
+      display: flex;
+      align-items: center;
+      padding: 4px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tl-row:hover { background: var(--bg-surface-2); }
+    .tl-row.active-at-slice {
+      background: rgba(212, 168, 83, 0.16);
+      box-shadow: inset 3px 0 0 var(--accent-gold);
+    }
+
+    .tl-label { width: 215px; flex-shrink: 0; padding-right: 10px; }
+    .tl-track {
+      flex: 1;
+      height: 22px;
+      position: relative;
+      background: var(--bg-page);
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .tl-bar {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      border-radius: 4px;
+      color: #fff;
+      font-size: 0.66rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .slicer-line {
+      position: absolute;
+      top: 26px;
+      bottom: 0;
+      width: 2px;
+      background: var(--accent-gold-bright);
+      box-shadow: 0 0 8px var(--accent-gold);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .snapshot-panel { padding: 16px; max-height: 760px; overflow-y: auto; }
+    .snapshot-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .snapshot-chip:hover { border-color: var(--accent-gold); background: var(--bg-surface-2); }
+
+    /* =========================================================================
+       6. VIEW 4: COMPARISON & STATS
+       ========================================================================= */
+    .compare-selectors {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) {
+      .compare-selectors { grid-template-columns: 1fr auto 1fr; align-items: end; }
+    }
+
+    .overlap-box {
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 768px) {
+      .compare-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .cmp-card { padding: 16px; }
+    .cmp-field { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-soft); }
+    .cmp-field:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .cmp-field h4 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-muted); margin-bottom: 4px; }
+    .cmp-field p, .cmp-field li { font-size: 0.88rem; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 900px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* =========================================================================
+       7. VIEW 5: THEMES & 12-QUESTION QUIZ
+       ========================================================================= */
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .theme-card { padding: 16px; }
+    .theme-card summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .theme-card summary::-webkit-details-marker { display: none; }
+    .theme-body {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.6;
+    }
+
+    .quiz-box { padding: 20px; max-width: 820px; margin: 0 auto; }
+    .quiz-progress { height: 7px; background: var(--bg-surface-2); border-radius: 999px; overflow: hidden; margin: 10px 0 16px; }
+    .quiz-progress-bar { height: 100%; background: var(--accent-gold); transition: width 0.3s ease; }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--accent-gold); background: var(--bg-surface-2); }
+    .quiz-opt.correct { background: rgba(46, 107, 74, 0.22); border-color: #2e6b4a; font-weight: 600; }
+    .quiz-opt.wrong { background: rgba(171, 59, 46, 0.2); border-color: #ab3b2e; }
+
+    /* =========================================================================
+       8. DETAIL DRAWER & TOAST
+       ========================================================================= */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 8, 0.56);
+      backdrop-filter: blur(2px);
+      z-index: 60;
+      display: none;
+    }
+    .drawer-overlay.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-surface);
+      border-left: 2px solid var(--border-gold);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 16px 18px;
+      background: var(--bg-surface-2);
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .drawer-body {
+      padding: 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .detail-block h4 {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .detail-block p, .detail-block li { font-size: 0.89rem; line-height: 1.55; }
+    .detail-block ul { padding-left: 18px; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .link-chip {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .link-chip:hover { background: var(--ink-primary); color: var(--bg-page); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink-primary);
+      color: var(--bg-page);
+      border: 1px solid var(--border-gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 99;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* =========================================================================
+       9. VIEW 6: JULISTESTUDIO & LIGHTBOX + PRINT STYLES
+       ========================================================================= */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .poster-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .poster-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-gold);
+    }
+
+    .poster-preview-wrap {
+      background: var(--bg-surface-2);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border-soft);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .poster-preview-wrap svg {
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      border-radius: 6px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      display: block;
+    }
+
+    .poster-card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .poster-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .poster-actions button { flex: 1; min-width: 90px; justify-content: center; }
+
+    /* Lightbox */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 18, 0.86);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox-overlay.open { display: flex; }
+
+    .lightbox-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 18px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-canvas {
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      border-radius: 6px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .lightbox-canvas svg {
+      display: block;
+      max-height: 78vh;
+      max-width: 90vw;
+      width: auto;
+      height: auto;
+    }
+
+    #print-poster-container { display: none; }
+
+    @media print {
+      body > *:not(#print-poster-container) { display: none !important; }
+      #print-poster-container {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+      #print-poster-container svg {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 16px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================================
+       HEADER, GLOBAL SEARCH & 5-TAB NAVIGATION
+       ========================================================================= -->
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div class="brand" onclick="navigateTab('puut')">
+          <div class="brand-emblem">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3L5.3 18.7" stroke-opacity="0.45" />
+              <circle cx="12" cy="12" r="2.6" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1>Maailman uskontojen sukupuut</h1>
+            <p>Historiallinen atlas — 46 perinnettä, 5 puuta</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="global-search" class="search-input" placeholder="Hae: Kuolleiden kirja, Stonehenge, orisha..." autocomplete="off" oninput="onGlobalSearch(this.value)" onfocus="onGlobalSearch(this.value)" />
+            <div id="search-dropdown" class="search-dropdown"></div>
+          </div>
+
+          <button id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()" title="Vaihda teemaa">
+            <span id="theme-icon">🌙</span>
+            <span id="theme-label">Yötaivas</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-nav-bar">
+        <nav class="nav-tabs" role="tablist">
+          <button id="tab-puut" class="tab-btn active" onclick="navigateTab('puut')">🌳 Sukupuut</button>
+          <button id="tab-kartta" class="tab-btn" onclick="navigateTab('kartta')">🗺️ Maailmankartta</button>
+          <button id="tab-aikajana" class="tab-btn" onclick="navigateTab('aikajana')">⏳ Aikajana &amp; Aikaleikkuri</button>
+          <button id="tab-vertailu" class="tab-btn" onclick="navigateTab('vertailu')">⚖️ Vertailu &amp; Tilastot</button>
+          <button id="tab-teemat" class="tab-btn" onclick="navigateTab('teemat')">📜 Teemat &amp; Tietovisa</button>
+          <button id="tab-julisteet" class="tab-btn" onclick="navigateTab('julisteet')">🖼️ Julisteet (10 mallia)</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <div class="legend-bar">
+    <div class="container legend-list">
+      <strong style="font-size:0.69rem;text-transform:uppercase;letter-spacing:0.06em;">Haaravärit:</strong>
+      <span class="legend-item"><span class="dot" style="background:var(--c-africa)"></span>Afrikka</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-abrahamic)"></span>Aabrahamilaiset</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-dharmic)"></span>Dharmiset</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-eastasia)"></span>Itä-Aasia</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-extinct)"></span>Sammuneet muinaiset</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-mesoamerica)"></span>Mesoamerikka</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-andes)"></span>Andit</span>
+      <span class="legend-item"><span class="dot" style="background:var(--c-oceania)"></span>Oseania &amp; P-Amerikka</span>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- =====================================================================
+         VIEW 1: INTERAKTIIVISET SUKUPUUT
+         ===================================================================== -->
+    <section id="view-puut" class="view-section active">
+      <div class="atlas-card toolbar">
+        <div class="toolbar-group">
+          <div class="btn-group">
+            <button id="focus-all" class="btn-seg active" onclick="focusTree('all')">Kaikki 5 puuta</button>
+            <button id="focus-africa" class="btn-seg" onclick="focusTree('africa')">Afrikka</button>
+            <button id="focus-oldworld" class="btn-seg" onclick="focusTree('oldworld')">Vanha maailma</button>
+            <button id="focus-mesoamerica" class="btn-seg" onclick="focusTree('mesoamerica')">Mesoamerikka</button>
+            <button id="focus-andes" class="btn-seg" onclick="focusTree('andes')">Andit</button>
+            <button id="focus-oceania" class="btn-seg" onclick="focusTree('oceania')">Oseania &amp; P-Amerikka</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="btn-group">
+            <button id="sf-all" class="btn-seg active" onclick="setTreeStatus('all')">Kaikki</button>
+            <button id="sf-elävä" class="btn-seg" onclick="setTreeStatus('elävä')">Elävät</button>
+            <button id="sf-sammunut" class="btn-seg" onclick="setTreeStatus('sammunut')">Sammuneet</button>
+          </div>
+
+          <label class="toggle-label">
+            <input type="checkbox" id="influence-toggle" onchange="toggleInfluences(this.checked)" />
+            <span>✨ Epäsuorat kulttuurivaikutukset</span>
+          </label>
+
+          <div class="btn-group">
+            <button class="btn-seg" onclick="zoomTree(1.2)" title="Lähennä">+</button>
+            <button class="btn-seg" onclick="zoomTree(0.83)" title="Loitonna">−</button>
+            <button class="btn-seg" onclick="resetTreeZoom()" title="Sovita ruutuun">Sovita</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="atlas-card-ornate tree-canvas-wrap" id="tree-viewport">
+        <div class="canvas-hint">
+          💡 Vie hiiri uskonnon päälle korostaaksesi sukulinjan. Klikkaa avataksesi tietokortin. Raahaa &amp; zoomaa rullalla.
+        </div>
+        <svg id="tree-svg" width="100%" height="100%" viewBox="0 0 2180 1060" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: HISTORIALLINEN MAAILMANKARTTA
+         ===================================================================== -->
+    <section id="view-kartta" class="view-section">
+      <div class="atlas-card" style="padding:15px 18px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.08rem;">Historiallinen maailmankartta</h2>
+            <p style="font-size:0.78rem;color:var(--ink-secondary);">Seuraa syntyalueita, eristyneitä vyöhykkeitä ja muuttoreittejä (3500 eaa. → 2026 jaa.).</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button id="map-play-btn" class="btn-primary" onclick="toggleMapPlay()">
+              <span id="map-play-icon">▶</span> <span id="map-play-text">Toista</span>
+            </button>
+            <button id="map-speed-btn" class="btn-outline" onclick="toggleMapSpeed()">Nopeus: 1×</button>
+            <div id="map-year-badge" class="tabular" style="padding:6px 13px;border-radius:9px;background:var(--bg-surface-2);border:1px solid var(--border-gold);font-weight:700;font-size:0.84rem;min-width:110px;text-align:center;">
+              2026 jaa.
+            </div>
+          </div>
+        </div>
+
+        <input type="range" id="map-slider" class="atlas-slider" min="-3500" max="2026" step="50" value="2026" oninput="setMapYear(parseInt(this.value))" />
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+          <button class="pill-btn" onclick="setMapYear(-2500)">Pronssikausi (2500 eaa.)</button>
+          <button class="pill-btn" onclick="setMapYear(-500)">Aksiaaliaika (500 eaa.)</button>
+          <button class="pill-btn" onclick="setMapYear(200)">Antiikki (200 jaa.)</button>
+          <button class="pill-btn" onclick="setMapYear(1000)">Silkkitie &amp; Islam (1000 jaa.)</button>
+          <button class="pill-btn" onclick="setMapYear(1600)">Löytöretket (1600 jaa.)</button>
+          <button class="pill-btn" onclick="setMapYear(2026)">Nykyaika (2026)</button>
+        </div>
+      </div>
+
+      <div class="map-grid">
+        <div class="atlas-card-ornate" style="overflow:hidden;">
+          <svg id="world-map-svg" viewBox="0 0 1000 520" style="width:100%;height:auto;display:block;">
+            <defs>
+              <radialGradient id="oceanGrad" cx="50%" cy="50%" r="65%">
+                <stop offset="0%" style="stop-color:var(--ocean-start)" />
+                <stop offset="100%" style="stop-color:var(--ocean-end)" />
+              </radialGradient>
+              <marker id="arr-abrahamic" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--c-abrahamic)"/></marker>
+              <marker id="arr-dharmic" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--c-dharmic)"/></marker>
+              <marker id="arr-eastasia" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--c-eastasia)"/></marker>
+              <marker id="arr-africa" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--c-africa)"/></marker>
+              <marker id="arr-oceania" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--c-oceania)"/></marker>
+            </defs>
+
+            <rect width="1000" height="520" fill="url(#oceanGrad)" />
+
+            <!-- Lat/Lon Grid -->
+            <g stroke="var(--border-gold)" stroke-width="0.5" stroke-opacity="0.35" stroke-dasharray="3 5">
+              <line x1="0" y1="130" x2="1000" y2="130" />
+              <line x1="0" y1="260" x2="1000" y2="260" />
+              <line x1="0" y1="390" x2="1000" y2="390" />
+              <line x1="200" y1="0" x2="200" y2="520" />
+              <line x1="400" y1="0" x2="400" y2="520" />
+              <line x1="600" y1="0" x2="600" y2="520" />
+              <line x1="800" y1="0" x2="800" y2="520" />
+            </g>
+
+            <!-- Ocean Labels -->
+            <g font-family="Cinzel, Georgia, serif" font-size="10" fill="var(--ink-muted)" opacity="0.55" letter-spacing="2">
+              <text x="340" y="235" text-anchor="middle">ATLANTTI</text>
+              <text x="685" y="365" text-anchor="middle">INTIAN VALTAMERI</text>
+              <text x="90" y="325" text-anchor="middle">TYYNIMERI</text>
+            </g>
+
+            <!-- Continents -->
+            <g fill="var(--land-fill)" stroke="var(--land-stroke)" stroke-width="1.15" stroke-linejoin="round">
+              <path d="M 65 78 L 155 60 L 250 76 L 285 112 L 248 158 L 222 192 L 195 215 L 210 242 L 185 256 L 160 230 L 128 192 L 96 144 L 68 108 Z" />
+              <path d="M 295 38 L 366 34 L 380 76 L 332 96 L 296 70 Z" />
+              <path d="M 215 262 L 268 268 L 318 318 L 302 378 L 266 442 L 236 478 L 222 454 L 212 390 L 196 320 Z" />
+              <path d="M 442 118 L 478 86 L 528 74 L 574 86 L 586 128 L 546 162 L 505 168 L 465 170 L 442 154 Z" />
+              <path d="M 442 106 L 456 104 L 458 124 L 444 126 Z" />
+              <path d="M 442 182 L 506 175 L 560 190 L 586 236 L 606 266 L 575 338 L 546 408 L 510 412 L 485 356 L 478 292 L 435 265 L 428 215 Z" />
+              <path d="M 595 340 L 610 342 L 605 375 L 592 372 Z" />
+              <path d="M 560 185 L 616 175 L 642 210 L 615 245 L 578 232 Z" />
+              <path d="M 574 86 L 682 64 L 822 76 L 916 105 L 886 165 L 845 215 L 800 252 L 765 276 L 735 235 L 705 275 L 675 235 L 636 215 L 616 175 L 586 128 Z" />
+              <path d="M 865 165 L 880 155 L 885 185 L 868 195 Z" />
+              <path d="M 755 295 L 795 302 L 825 312 L 855 310 L 850 322 L 805 320 L 750 308 Z" />
+              <path d="M 795 356 L 875 348 L 915 390 L 895 438 L 825 435 L 790 398 Z" />
+              <path d="M 940 435 L 955 425 L 960 448 L 945 455 Z" />
+            </g>
+
+            <!-- Compass Rose -->
+            <g transform="translate(60, 454)" opacity="0.72">
+              <circle cx="0" cy="0" r="21" fill="none" stroke="var(--ink-secondary)" stroke-width="1" />
+              <path d="M0,-25 L4.5,-4.5 L25,0 L4.5,4.5 L0,25 L-4.5,4.5 L-25,0 L-4.5,-4.5 Z" fill="var(--accent-gold)" stroke="var(--ink-primary)" stroke-width="0.7" />
+              <text x="0" y="-29" text-anchor="middle" font-size="9" font-family="Cinzel" fill="var(--ink-primary)" font-weight="bold">P</text>
+            </g>
+
+            <g id="map-isolated-layer"></g>
+            <g id="map-origins-layer"></g>
+            <g id="map-routes-layer"></g>
+          </svg>
+        </div>
+
+        <div class="atlas-card map-panel">
+          <div>
+            <div style="font-size:0.69rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);font-weight:700;">Aikakausiseloste</div>
+            <h3 id="map-era-title" style="font-size:1.05rem;margin:4px 0 6px;">Nykyaika</h3>
+            <p id="map-era-desc" style="font-size:0.84rem;color:var(--ink-secondary);margin-bottom:12px;"></p>
+
+            <div style="font-size:0.69rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);font-weight:700;margin-bottom:6px;">Aktiiviset leviämisreitit:</div>
+            <div id="map-route-list" class="route-list"></div>
+          </div>
+
+          <div id="map-detail-box" style="background:var(--bg-surface-2);border:1px solid var(--border-gold);border-radius:10px;padding:12px;">
+            <div style="font-weight:700;font-size:0.8rem;margin-bottom:4px;">💡 Klikkaa kartan reittiä tai syntyaluetta</div>
+            <p style="font-size:0.82rem;color:var(--ink-secondary);">Näet täällä leviämismekanismin (kauppareitit, valtakunnat, muuttoliike, kolonialismi).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: AIKAJANA & AIKALEIKKURI
+         ===================================================================== -->
+    <section id="view-aikajana" class="view-section">
+      <div class="atlas-card" style="padding:15px 18px;margin-bottom:14px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+          <h2 style="font-size:1.05rem;">⏳ Aikaleikkuri: <span id="slicer-year-display" class="tabular" style="color:var(--accent-gold);">500 eaa.</span></h2>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <select id="tl-tree-filter" class="atlas-select" onchange="renderTimeline()">
+              <option value="all">Kaikki 5 puuta</option>
+              <option value="africa">Afrikan puu</option>
+              <option value="oldworld">Vanhan maailman puu</option>
+              <option value="mesoamerica">Mesoamerikka</option>
+              <option value="andes">Andit</option>
+              <option value="oceania">Oseania &amp; P-Amerikka</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="range" id="slicer-slider" class="atlas-slider" min="-3500" max="2026" step="25" value="-500" oninput="updateTimelineSlicer(parseInt(this.value))" />
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;">
+          <button class="pill-btn" onclick="updateTimelineSlicer(-2500)">Stonehenge &amp; Pyramidit (2500 eaa.)</button>
+          <button class="pill-btn" onclick="updateTimelineSlicer(-500)">Aksiaaliaika (500 eaa.)</button>
+          <button class="pill-btn" onclick="updateTimelineSlicer(1054)">Suuri skisma (1054 jaa.)</button>
+          <button class="pill-btn" onclick="updateTimelineSlicer(1521)">Atsteekkien tuho (1521 jaa.)</button>
+        </div>
+      </div>
+
+      <div class="tl-layout">
+        <div class="atlas-card-ornate timeline-scroll">
+          <div class="timeline-inner" id="timeline-container"></div>
+        </div>
+
+        <div class="atlas-card snapshot-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid var(--border-soft);padding-bottom:8px;">
+            <h3 id="snapshot-title" style="font-size:0.95rem;">Maailma vuonna 500 eaa.</h3>
+            <span id="snapshot-count" class="badge tabular" style="background:var(--accent-gold);color:#fff;">0</span>
+          </div>
+          <div id="snapshot-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: VERTAILU & TILASTOT
+         ===================================================================== -->
+    <section id="view-vertailu" class="view-section">
+      <div class="atlas-card compare-selectors">
+        <div>
+          <label style="display:block;font-size:0.7rem;text-transform:uppercase;font-weight:700;color:var(--ink-muted);margin-bottom:5px;">Ensimmäinen uskonto</label>
+          <select id="cmp-select-a" class="atlas-select" style="width:100%;" onchange="renderComparison()"></select>
+        </div>
+        <div style="text-align:center;font-family:'Cinzel',serif;font-weight:700;color:var(--accent-gold);padding-bottom:6px;">VS</div>
+        <div>
+          <label style="display:block;font-size:0.7rem;text-transform:uppercase;font-weight:700;color:var(--ink-muted);margin-bottom:5px;">Toinen uskonto</label>
+          <select id="cmp-select-b" class="atlas-select" style="width:100%;" onchange="renderComparison()"></select>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;align-items:center;">
+        <span style="font-size:0.74rem;font-weight:600;color:var(--ink-muted);">Pikavertailut:</span>
+        <button class="btn-outline" onclick="setComparePair('egypt','mesopotamia')">Muinais-Egypti vs. Mesopotamia</button>
+        <button class="btn-outline" onclick="setComparePair('aztec','inca')">Atsteekit vs. Inkat</button>
+        <button class="btn-outline" onclick="setComparePair('stonehenge','celtic')">Stonehenge vs. Kelttiläinen</button>
+        <button class="btn-outline" onclick="setComparePair('hinduism','buddhism')">Hindulaisuus vs. Buddhalaisuus</button>
+        <button class="btn-outline" onclick="setComparePair('early_christianity','islam')">Kristinusko vs. Islam</button>
+      </div>
+
+      <div id="compare-overlap" class="atlas-card overlap-box"></div>
+      <div id="compare-cards" class="compare-grid"></div>
+
+      <h2 style="font-size:1.1rem;margin:20px 0 12px;">📊 Tilastot &amp; jakaumat</h2>
+      <div class="stats-grid">
+        <div class="atlas-card" style="padding:18px;">
+          <h3 style="font-size:0.95rem;margin-bottom:4px;">Elävät vs. sammuneet perinteet atlaksessa</h3>
+          <p style="font-size:0.76rem;color:var(--ink-muted);margin-bottom:12px;">Lukumäärät sukupuittain (yhteensä 46 perinnettä).</p>
+          <div id="stat-chart-trees"></div>
+        </div>
+
+        <div class="atlas-card" style="padding:18px;">
+          <h3 style="font-size:0.95rem;margin-bottom:4px;">Nykymaailman suurimmat uskontokunnat</h3>
+          <p style="font-size:0.76rem;color:var(--ink-muted);margin-bottom:12px;">Arvioidut suhteelliset osuudet maailman väestöstä.</p>
+          <div id="stat-chart-world"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 5: TEEMAOPPAAT & 12 KYSYMYKSEN TIETOVISA
+         ===================================================================== -->
+    <section id="view-teemat" class="view-section">
+      <h2 style="font-size:1.15rem;margin-bottom:12px;">📜 Teemaoppaat — Vertailu yli mantereiden</h2>
+      <div class="themes-grid" id="themes-grid"></div>
+
+      <div class="atlas-card-ornate quiz-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--border-soft);padding-bottom:10px;">
+          <div>
+            <h2 style="font-size:1.1rem;">🧭 Uskontohistorian tietovisa (12 kysymystä)</h2>
+            <p style="font-size:0.78rem;color:var(--ink-secondary);">Paras tulos tallentuu automaattisesti selaimeen.</p>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <span id="quiz-best-badge" class="badge tabular" style="background:var(--bg-surface-2);border:1px solid var(--border-soft);color:var(--ink-secondary);">Ennätys: 0 / 12</span>
+            <span id="quiz-score-badge" class="badge tabular" style="background:var(--accent-gold);color:#fff;">Pisteet: 0 / 12</span>
+          </div>
+        </div>
+        <div class="quiz-progress"><div id="quiz-progress-bar" class="quiz-progress-bar" style="width:0%"></div></div>
+        <div id="quiz-content"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 6: JULISTESTUDIO (10 PAINOKELPOISTA MALLIA)
+         ===================================================================== -->
+    <section id="view-julisteet" class="view-section">
+      <div class="atlas-card toolbar">
+        <div class="toolbar-group">
+          <div>
+            <h2 style="font-size:1.08rem;">🖼️ Julistestudio — 10 painokelpoista sukupuujulistetta</h2>
+            <p style="font-size:0.77rem;color:var(--ink-secondary);">Valitse sisältö ja paperin suunta. Kaikki 10 mallia päivittyvät reaaliajassa ja ovat ladattavissa 4K PNG- tai SVG-muodossa.</p>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="btn-group" role="group" aria-label="Julisteen sisältö">
+            <button id="p-scope-all" class="btn-seg active" onclick="setPosterScope('all')">Kaikki 5 puuta (Laaja)</button>
+            <button id="p-scope-oldworld" class="btn-seg" onclick="setPosterScope('oldworld')">Vanhan maailman puu</button>
+            <button id="p-scope-americas_africa" class="btn-seg" onclick="setPosterScope('americas_africa')">Amerikka &amp; Afrikka</button>
+          </div>
+
+          <div class="btn-group" role="group" aria-label="Julisteen suunta">
+            <button id="p-orient-portrait" class="btn-seg active" onclick="setPosterOrient('portrait')">▯ Pysty (3:4 / A3)</button>
+            <button id="p-orient-landscape" class="btn-seg" onclick="setPosterOrient('landscape')">▭ Vaaka (4:3 / A3)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="poster-grid" class="poster-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       POSTER LIGHTBOX & PRINT CONTAINER
+       ========================================================================= -->
+  <div id="poster-lightbox" class="lightbox-overlay" role="dialog" aria-modal="true">
+    <div class="lightbox-bar">
+      <div>
+        <strong id="lb-title" style="font-family:'Cinzel',serif;font-size:1rem;"></strong>
+        <span id="lb-meta" style="font-size:0.75rem;color:var(--ink-muted);margin-left:8px;"></span>
+      </div>
+      <div class="toolbar-group">
+        <div class="btn-group">
+          <button class="btn-seg" onclick="zoomLightbox(0.85)">−</button>
+          <button class="btn-seg" onclick="resetLightboxZoom()">100%</button>
+          <button class="btn-seg" onclick="zoomLightbox(1.18)">+</button>
+        </div>
+        <button class="btn-primary" onclick="downloadActivePosterPNG()">⬇ Lataa PNG (4K)</button>
+        <button class="btn-outline" onclick="downloadActivePosterSVG()">⬇ Lataa SVG</button>
+        <button class="btn-outline" onclick="printActivePoster()">🖨️ Tulosta / Tallenna PDF</button>
+        <button class="btn-outline" onclick="closePosterLightbox()" aria-label="Sulje">✕ Sulje</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" onclick="if(event.target===this) closePosterLightbox()">
+      <div id="lb-canvas" class="lightbox-canvas"></div>
+    </div>
+  </div>
+  <div id="print-poster-container"></div>
+
+  <!-- =========================================================================
+       DETAIL DRAWER & TOAST
+       ========================================================================= -->
+  <div id="drawer-overlay" class="drawer-overlay" onclick="closeDetail()"></div>
+  <aside id="detail-drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <div id="d-badges" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;"></div>
+        <h2 id="d-title" style="font-size:1.2rem;line-height:1.25;"></h2>
+        <div id="d-era" class="tabular" style="font-size:0.78rem;color:var(--ink-secondary);font-weight:600;margin-top:3px;"></div>
+      </div>
+      <button class="btn-outline" onclick="closeDetail()" aria-label="Sulje">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;background:var(--bg-page);padding:9px 11px;border-radius:10px;border:1px solid var(--border-soft);">
+        <div style="font-size:0.77rem;color:var(--ink-secondary);">
+          <div id="d-region"></div>
+          <div id="d-adherents" style="color:var(--ink-muted);margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="d-compare-btn" class="btn-primary" style="padding:5px 9px;font-size:0.72rem;">⚖️ Vertaa</button>
+          <button id="d-copy-btn" class="btn-outline" style="padding:5px 9px;font-size:0.72rem;">🔗 Kopioi linkki</button>
+        </div>
+      </div>
+
+      <div class="detail-block"><h4>Historiallinen kuvaus</h4><p id="d-summary"></p></div>
+      <div class="detail-block"><h4>Jumalakäsitys &amp; keskeiset käsitteet</h4><p id="d-deities"></p></div>
+      <div class="detail-block"><h4>Pyhät tekstit &amp; perinne</h4><p id="d-texts"></p></div>
+      <div class="detail-block"><h4>Tuonpuoleinen &amp; sielun matka</h4><p id="d-afterlife"></p></div>
+      <div class="detail-block"><h4>Rituaalit &amp; käytännöt</h4><p id="d-rituals"></p></div>
+      <div class="detail-block"><h4>Keskeiset faktat</h4><ul id="d-facts"></ul></div>
+
+      <div id="d-parents-wrap" class="detail-block">
+        <h4>🌱 Edeltäjät (suora polveutuminen)</h4>
+        <div id="d-parents" class="chip-row"></div>
+      </div>
+      <div id="d-children-wrap" class="detail-block">
+        <h4>🌿 Seuraajat &amp; myöhemmät haarat</h4>
+        <div id="d-children" class="chip-row"></div>
+      </div>
+      <div id="d-influences-wrap" class="detail-block">
+        <h4>✨ Epäsuorat kulttuurivaikutukset</h4>
+        <div id="d-influences" class="chip-row"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    Maailman uskontojen sukupuut — Historiallinen atlas. Täysin itsenäinen yhden tiedoston sovellus GitHub Pagesiin.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. TIETOKANTA: 46 USKONTOPERINNETTÄ VIIDESSÄ ITSENÄISESSÄ PUUSSA
+    // =========================================================================
+    const TREE_NAMES = {
+      root: 'Yhteinen esihistoriallinen juuri',
+      africa: '1. Afrikan puu',
+      oldworld: '2. Vanhan maailman puu',
+      mesoamerica: '3. Mesoamerikan puu',
+      andes: '4. Andien puu',
+      oceania: '5. Oseanian & P-Amerikan puu'
+    };
+
+    const CAT_VAR = {
+      root: 'var(--c-root)',
+      africa: 'var(--c-africa)',
+      abrahamic: 'var(--c-abrahamic)',
+      dharmic: 'var(--c-dharmic)',
+      eastasia: 'var(--c-eastasia)',
+      extinct: 'var(--c-extinct)',
+      mesoamerica: 'var(--c-mesoamerica)',
+      andes: 'var(--c-andes)',
+      oceania: 'var(--c-oceania)',
+      modern: 'var(--c-modern)'
+    };
+
+    const RELIGIONS = [
+      // YHTEINEN JUURI
+      {
+        id: 'animism', icon: '🔥', name: 'Esihistoriallinen animismi & šamanismi', short: 'Esihistoriallinen animismi & šamanismi',
+        tree: 'root', group: 'root', startYear: -30000, endYear: 2026, status: 'elävä',
+        region: 'Maailmanlaajuinen (kaikki mantereet)', approxAdherents: 'Elää alkuperäisperinteissä',
+        x: 1090, y: 985, w: 460, parents: [],
+        summary: 'Ihmiskunnan vanhin uskonnollinen kerrostuma, jossa luonnonvoimilla, eläimillä, vuorilla ja esivanhemmilla on oma henki. Kaikki viisi suurta uskontopuuta nousevat tästä yhteisestä pohjasta.',
+        deitiesOrConcepts: 'Luonnonhenget, eläintoteemit, esivanhemmat, šamaani maailmojen välittäjänä.',
+        sacredTexts: 'Suullinen perinne, kalliomaalaukset (esim. Lascaux, Altamira) ja hautalahjat.',
+        afterlife: 'Vainajien henget jatkavat olemassaoloaan henkimaailmassa ja voivat suojella eläviä.',
+        rituals: 'Transsitanssit, rummutus, parantamisrituaalit ja metsästysriitit.',
+        keyFacts: ['Vanhimmat tarkoitukselliset hautaukset yli 100 000 vuoden takaa.', 'Šamanismi on yleismaailmallinen ilmiö Siperiasta Amerikkaan ja Afrikkaan.'],
+        influences: []
+      },
+
+      // ==================== 1. AFRIKAN PUU ====================
+      {
+        id: 'san', icon: '🦌', name: 'San- ja metsästäjäperinteet', short: 'San- & metsästäjäperinteet',
+        tree: 'africa', group: 'africa', startYear: -20000, endYear: 2026, status: 'elävä',
+        region: 'Eteläinen Afrikka (Kalahari)', approxAdherents: 'n. 100 000 (San-kansat)',
+        x: 170, y: 845, w: 170, parents: ['animism'],
+        summary: 'Eteläisen Afrikan ikivanhat metsästäjä-keräilijäkansojen šamanistiset perinteet edustavat mantereen vanhinta tunnettua jatkuvaa uskontoa.',
+        deitiesOrConcepts: 'Luojajumala /Kaggen (rukoilijasirkka-hahmo), parantava henkienergia (n/om).',
+        sacredTexts: 'Tuhansia vuosia vanhat kalliomaalaukset ja suullinen mytologia.',
+        afterlife: 'Yhteys henkimaailmaan ja esivanhempiin saavutetaan parantavan transsitanssin kautta.',
+        rituals: 'Yölliset parannustanssit, joissa yhteisö taputtaa rytmiä parantajien astuessa transsiin.',
+        keyFacts: ['Eteläisen Afrikan kalliotaide kuvaa transsikokemuksia ja eland-antilooppeja.', 'Yksi ihmiskunnan vanhimmista elävistä henkisistä perinteistä.'],
+        influences: []
+      },
+      {
+        id: 'nubia', icon: '🦁', name: 'Muinais-Nubia & Kush', short: 'Muinais-Nubia & Kush',
+        tree: 'africa', group: 'extinct', startYear: -2500, endYear: 350, status: 'sammunut',
+        region: 'Niilin yläjuoksu (nykyinen Sudan)', approxAdherents: 'Sammunut n. 350 jaa.',
+        x: 265, y: 720, w: 150, parents: ['san'],
+        summary: 'Kushin kuningaskunnan uskonto yhdisti Niilin laakson perinteet täysin omiin nubialaisiin jumaluuksiin ja kuninkaallisiin pyramidihautoihin.',
+        deitiesOrConcepts: 'Leijonajumala Apedemak (sota ja hedelmällisyys), Amon (yhteinen Egyptin kanssa).',
+        sacredTexts: 'Meroiittiset piirtokirjoitukset ja Meroën temppelireliefit.',
+        afterlife: 'Kuninkaalliset haudattiin jyrkkiin pyramideihin tuonpuoleista matkaa varten.',
+        rituals: 'Temppelikultit, kuninkaalliset kulkueet ja leijonajumalan palvonta.',
+        keyFacts: ['Sudanissa on enemmän pyramideja kuin Egyptissä.', 'Haara sammui kristinuskon (Nubian kuningaskunnat) ja islamin levitessä.'],
+        influences: [{ to: 'egypt', desc: 'Tiivis uskonnollinen vuorovaikutus Niilin varrella' }]
+      },
+      {
+        id: 'bantu', icon: '🥁', name: 'Bantu-perinteet', short: 'Bantu-perinteet',
+        tree: 'africa', group: 'africa', startYear: -1000, endYear: 2026, status: 'elävä',
+        region: 'Keski-, Itä- ja Etelä-Afrikka', approxAdherents: 'Kymmeniä miljoonia (usein synkretistisesti)',
+        x: 135, y: 590, w: 145, parents: ['san'],
+        summary: 'Suuren Bantu-muuttoliikkeen mukana laajalle levinnyt perinne, jossa keskeistä on ylin luojajumala, yhteisöllisyys (Ubuntu) ja esivanhempien läsnäolo.',
+        deitiesOrConcepts: 'Ylin luoja (esim. Nzambi, Unkulunkulu), esivanhempien henget, Ubuntu-etiikka.',
+        sacredTexts: 'Suulliset sananlaskut, eepokset ja parantajatietäjien (sangoma) perimätieto.',
+        afterlife: 'Esivanhemmat elävät "elävinä kuolleina" niin kauan kuin yhteisö muistaa heidät.',
+        rituals: 'Esivanhemmille suunnatut juomauhrit, rummutus ja siirtymäriitit.',
+        keyFacts: ['Afrikassa ei ole "yhtä uskontoa", vaan satoja paikallisia perinteitä.', 'Bantu-laajeneminen levitti nämä käsitykset puoleen mantereesta.'],
+        influences: []
+      },
+      {
+        id: 'akan', icon: '👑', name: 'Akan-uskonto', short: 'Akan-uskonto',
+        tree: 'africa', group: 'africa', startYear: 500, endYear: 2026, status: 'elävä',
+        region: 'Länsi-Afrikka (Ghana, Norsunluurannikko)', approxAdherents: 'Elää osana akan-kulttuuria',
+        x: 105, y: 420, w: 128, parents: ['bantu'],
+        summary: 'Akan-kansojen (mm. ašantit) kosmologia, jossa ylin luoja Nyame toimii luonnonhenkien (abosom) ja esivanhempien välityksellä.',
+        deitiesOrConcepts: 'Nyame (ylin luoja), Asase Yaa (Äiti Maa), abosom-henget.',
+        sacredTexts: 'Adinkra-symbolit, kultainen istuin (Sika Dwa) ja suullinen viisaus.',
+        afterlife: 'Ihmisen henki (okra) palaa luojan luo; persoonallisuus liittyy esivanhempiin.',
+        rituals: 'Adae-juhlat esivanhempien kunniaksi ja pyhien symbolien käyttö.',
+        keyFacts: ['Adinkra-symbolit välittävät filosofisia ja hengellisiä opetuksia.', 'Vaikutti vahvasti Karibian (mm. Jamaikan) kulttuuriin.'],
+        influences: []
+      },
+      {
+        id: 'joruba', icon: '⚡', name: 'Joruba / Ifá', short: 'Joruba / Ifá',
+        tree: 'africa', group: 'africa', startYear: 500, endYear: 2026, status: 'elävä',
+        region: 'Länsi-Afrikka (Nigeria, Benin, Togo)', approxAdherents: 'Yli 40 miljoonaa (sis. diaspora)',
+        x: 235, y: 400, w: 128, parents: ['bantu'],
+        summary: 'Monimutkainen ja elinvoimainen länsiafrikkalainen uskonto, jonka keskiössä ovat ylin luoja Olodumare ja satojen orisha-jumaluuksien pantheon.',
+        deitiesOrConcepts: 'Olodumare (luoja), orishat (esim. Shango, Oshun, Ogun, Eshu), Ashe (elämänvoima).',
+        sacredTexts: 'Odu Ifá — 256 pyhää runokokoelmaa (UNESCOn aineetonta kulttuuriperintöä).',
+        afterlife: 'Sielu palaa henkimaailmaan (Orun) ja voi syntyä uudelleen omaan sukuunsa.',
+        rituals: 'Ifá-ennustaminen (babalawo-papit), rummutus, tanssi ja alttariuhrit.',
+        keyFacts: ['Yksi maailman vaikutusvaltaisimmista alkuperäisuskonnoista.', 'Suorat historialliset juuret Kuuban Santeríaan ja Brasilian Candombléen.'],
+        influences: []
+      },
+      {
+        id: 'afroamerican', icon: '🕯️', name: 'Afroamerikkalaiset perinteet (Vodou, Santería, Candomblé)', short: 'Vodou, Santería, Candomblé',
+        tree: 'africa', group: 'africa', startYear: 1550, endYear: 2026, status: 'elävä',
+        region: 'Haiti, Kuuba, Brasilia, Karibia', approxAdherents: 'Yli 60 miljoonaa harjoittajaa',
+        x: 175, y: 175, w: 185, parents: ['joruba', 'akan'],
+        summary: 'Atlantin orjakaupan myötä Amerikkoihin siirtyneet länsiafrikkalaiset uskonnot selvisivät yhdistymällä katolilaisuuteen ja alkuperäiskansojen perinteisiin.',
+        deitiesOrConcepts: 'Orishat ja loat (henget), jotka yhdistettiin synkretistisesti katolisiin pyhimyksiin.',
+        sacredTexts: 'Suullinen perinne, pyhät rytmit, laulut ja veve-symbolit.',
+        afterlife: 'Henget voivat laskeutua rituaaleissa yhteisön keskelle antamaan neuvoja ja parannusta.',
+        rituals: 'Rummutusseremoniat, tanssi, alttarit ja yhteisölliset juhlat.',
+        keyFacts: ['Klassinen esimerkki synkretismistä: afrikkalaiset henget säilyivät katolisten pyhimysten suojassa.', 'Vodou (Haiti), Santería (Kuuba) ja Candomblé (Brasilia) ovat eläviä nykyuskontoja.'],
+        influences: []
+      },
+
+      // ==================== 2. VANHAN MAAILMAN SAMMUNEET ====================
+      {
+        id: 'gobekli', icon: '🏛️', name: 'Göbekli Tepe & Anatolian neoliittinen kultti', short: 'Göbekli Tepe (Anatolia)',
+        tree: 'oldworld', group: 'extinct', startYear: -9600, endYear: -8000, status: 'sammunut',
+        region: 'Kaakkois-Anatolia (nykyinen Turkki)', approxAdherents: 'Sammunut n. 8000 eaa.',
+        x: 525, y: 895, w: 175, parents: ['animism'],
+        summary: 'Maailman vanhin tunnettu monumentaalinen temppelikeskus, jonka metsästäjä-keräilijät rakensivat jo ennen maanviljelyn ja keramiikan syntyä.',
+        deitiesOrConcepts: 'T-muotoiset kivipilarit (mahdollisesti esivanhempia tai jumalia) ja villieläinreliefit (kettu, villisika, korppikotka).',
+        sacredTexts: 'Ei kirjoitusta; kivipilareihin hakatut reliefit ja symbolit.',
+        afterlife: 'Korppikotka-aiheet viittaavat mahdollisesti taivashautauksiin ja sielun matkaan.',
+        rituals: 'Suuret yhteisölliset juhlat ja pyhäkköjen tarkoituksellinen hautaaminen käytön jälkeen.',
+        keyFacts: ['Mullisti arkeologian: uskonto ja temppelit saattoivat synnyttää pysyvän asutuksen eikä päinvastoin.', 'Yli 6 000 vuotta vanhempi kuin Stonehenge.'],
+        influences: []
+      },
+      {
+        id: 'stonehenge', icon: '🪨', name: 'Neoliittinen megaliittiperinne (Stonehenge)', short: 'Stonehenge (Megaliitit)',
+        tree: 'oldworld', group: 'extinct', startYear: -3100, endYear: -1600, status: 'sammunut',
+        region: 'Länsi-Eurooppa (Britannia, Irlanti, Ranska)', approxAdherents: 'Sammunut pronssikaudella',
+        x: 415, y: 780, w: 170, parents: ['animism'],
+        summary: 'Neoliittisen kivikauden ja varhaisen pronssikauden suurten kivimonumenttien (Stonehenge, Newgrange, Carnac) aurinko- ja vainajakultti.',
+        deitiesOrConcepts: 'Auringon ja vuodenaikojen kierto (kesä- ja talvipäivänseisaukset) sekä esivanhempien läsnäolo.',
+        sacredTexts: 'Ei kirjoitusjärjestelmää; arkeologiset kivikehät ja tähtitieteelliset linjaukset.',
+        afterlife: 'Stonehenge toimi vuosisatoja polttohautausmaana ("ikuinen kuolleiden kivinen valtakunta").',
+        rituals: 'Päivänseisausten suuret kokoontumiset ja polttohautaukset.',
+        keyFacts: ['TÄRKEÄ KORJAUS: Kelttiläiset druidit EIVÄT rakentaneet Stonehengeä — keltit saapuivat Britanniaan vasta yli 1 000 vuotta myöhemmin!', 'Pääkivikehä pystytettiin n. 2600–2400 eaa., samaan aikaan Gizan pyramidien kanssa.'],
+        influences: [{ to: 'new_movements', desc: 'Inspiraatio modernille uusdroidismille' }]
+      },
+      {
+        id: 'mesopotamia', icon: '📜', name: 'Mesopotamia (Sumeri & Babylonia)', short: 'Mesopotamia (Sumeri)',
+        tree: 'oldworld', group: 'extinct', startYear: -3500, endYear: -500, status: 'sammunut',
+        region: 'Kaksoisvirranmaa (nykyinen Irak)', approxAdherents: 'Sammunut n. 500 eaa.',
+        x: 645, y: 825, w: 165, parents: ['animism'],
+        summary: 'Maailman vanhimpia kirjallisesti dokumentoituja uskontoja. Kaupunkivaltioilla oli omat suojelusjumalansa ja porraspyramideja muistuttavat zikkurat-temppelit.',
+        deitiesOrConcepts: 'Anu (taivas), Enlil (tuuli), Inanna/Ištar (rakkaus ja sota), Marduk (Babylon).',
+        sacredTexts: 'Nuolenpääkirjoitukset, Gilgameš-eepos (sis. vedenpaisumuskertomus) ja Enuma Eliš.',
+        afterlife: 'Synkkä ja tomuinen manala (Kur), jonne kaikki vainajat päätyivät asemasta riippumatta.',
+        rituals: 'Zikkurat-temppelien uhrit, tähtitieteellinen ennustaminen ja uuden vuoden Akitu-juhla.',
+        keyFacts: ['Gilgameš-eepoksen vedenpaisumuskertomus on yli tuhat vuotta Raamattua vanhempi.', 'Vaikutti voimakkaasti myöhempään Lähi-itään.'],
+        influences: [{ to: 'early_judaism', desc: 'Vedenpaisumusmyytti & lakikoodit' }]
+      },
+      {
+        id: 'egypt', icon: '☥', name: 'Muinais-Egypti', short: 'Muinais-Egypti',
+        tree: 'oldworld', group: 'extinct', startYear: -3100, endYear: 400, status: 'sammunut',
+        region: 'Niilin laakso, Egypti', approxAdherents: 'Sammunut 300–500-luvuilla jaa.',
+        x: 455, y: 660, w: 145, parents: ['animism'],
+        summary: 'Yli 3 000 vuotta kestänyt monijumalainen valtionuskonto, jonka ytimessä oli kosminen järjestys ja totuus (Ma\'at) sekä valmistautuminen ikuiseen elämään.',
+        deitiesOrConcepts: 'Ra (aurinko), Osiris (kuolleiden herra), Isis, Horus, Anubis, Thot ja Ma\'at.',
+        sacredTexts: 'Kuolleiden kirja ("Päivään astumisen kirja") kehittyi kolmessa vaiheessa: 1) Pyramiditekstit (vain faaraoille), 2) Arkkutekstit (ylhäisölle), 3) Kuolleiden kirja papyruksella (varakkaille kansalaisille).',
+        afterlife: 'Vainaja kulki Duat-tuonpuoleisen halki sydämen punnitukseen, jossa Anubis punnitsi sydämen Ma\'atin sulkaa vasten.',
+        rituals: 'Muumiointi, suunavausrituaali, temppelien päivittäiset uhrit ja Opet-juhla.',
+        keyFacts: ['Kuolleiden kirja ei ollut yksi opinkirja kuten Raamattu, vaan yksilöllinen loitsuopas hautaan.', 'Isis-kultti levisi Rooman valtakuntaan aina Britanniaan asti.'],
+        influences: [
+          { to: 'grecoroman', desc: 'Isis-kultti & esoteerinen hermetismi' },
+          { to: 'early_judaism', desc: 'Sananlaskut (Amenemopen viisaus) & viimeinen tuomio' },
+          { to: 'new_movements', desc: 'Moderni uuspakanallinen kemetismi' }
+        ]
+      },
+      {
+        id: 'aton', icon: '☀️', name: 'Aton-uskonto (Amarna-kausi)', short: 'Aton-uskonto (Akhenaten)',
+        tree: 'oldworld', group: 'extinct', startYear: -1350, endYear: -1330, status: 'sammunut',
+        region: 'Amarna (Akhetaten), Egypti', approxAdherents: 'Sammui heti Akhenatenin jälkeen',
+        x: 350, y: 580, w: 155, parents: ['egypt'],
+        summary: 'Faarao Akhenatenin radikaali uskonnollinen uudistus, joka pyrki korvaamaan Egyptin monijumalaisuuden yhden auringonkehräjumalan, Atonin, palvonnalla.',
+        deitiesOrConcepts: 'Aton — elämää antava auringonkehrä, jonka ainoa välittäjä oli faarao Akhenaten.',
+        sacredTexts: 'Suuri hymni Atonille (huomattavia yhtäläisyyksiä Raamatun Psalmiin 104).',
+        afterlife: 'Perinteinen Osiris-tuonpuoleinen hylättiin; sielu lepäsi Atonin valossa.',
+        rituals: 'Kattamattomat aurinkotemppelit Amarnassa, suora auringonvalon palvonta.',
+        keyFacts: ['Yksi historian ensimmäisistä dokumentoiduista askelista kohti yksijumalaisuutta.', 'Papisto ja faarao Tutankhamon palauttivat vanhat jumalat pian Akhenatenin kuoleman jälkeen.'],
+        influences: []
+      },
+      {
+        id: 'indus', icon: '🐂', name: 'Induskulttuurin uskonto', short: 'Induskulttuuri',
+        tree: 'oldworld', group: 'extinct', startYear: -2600, endYear: -1900, status: 'sammunut',
+        region: 'Indusjoen laakso (Pakistan & Länsi-Intia)', approxAdherents: 'Sammunut n. 1900 eaa.',
+        x: 1125, y: 785, w: 135, parents: ['animism'],
+        summary: 'Harappan ja Mohenjo-Daron kaupunkikulttuurin uskonto, jonka sinetit viittaavat joogamaisiin asentoihin, äitijumalattariin ja rituaalisiin puhdistautumisaltaisiin.',
+        deitiesOrConcepts: 'Ns. "Pashupati-sinetti" (sarvekas hahmo jooga-asennossa eläinten ympäröimänä), pyhät puut ja eläimet.',
+        sacredTexts: 'Indus-kirjoitus (yhä tulkitsematta) ja steatiittisinetit.',
+        afterlife: 'Hautaukset arjen esineiden kanssa viittaavat uskoon tuonpuoleisesta jatkumosta.',
+        rituals: 'Mohenjo-Daron Suuri kylpylä viittaa rituaaliseen puhdistautumiseen vedellä.',
+        keyFacts: ['Vaikutti todennäköisesti myöhemmän hindulaisuuden jooga- ja Shiva-perinteisiin.'],
+        influences: []
+      },
+      {
+        id: 'grecoroman', icon: '🦉', name: 'Antiikin Kreikka & Rooma', short: 'Antiikin Kreikka & Rooma',
+        tree: 'oldworld', group: 'extinct', startYear: -1200, endYear: 400, status: 'sammunut',
+        region: 'Välimeren maailma', approxAdherents: 'Sammunut valtionuskontona 300-luvulla',
+        x: 455, y: 500, w: 165, parents: ['animism'],
+        summary: 'Olympon jumalten mytologia, mysteerikultit (Eleusis), Rooman keisarikultti sekä filosofian ja esoterian (hermetismi) nousu.',
+        deitiesOrConcepts: 'Zeus/Juppiter, Athene/Minerva, Apollon, Dionysos, Hermes Trismegistos.',
+        sacredTexts: 'Homeroksen Ilias ja Odysseia, Hesiodoksen Jumalten synty, Corpus Hermeticum.',
+        afterlife: 'Haadeksen manala, sankareille Elysionin kentät, pahoille Tartaros.',
+        rituals: 'Eläinuhrit temppeleissä, Delfoin oraakkeli, olympialaiset ja mysteerivihkimykset.',
+        keyFacts: ['Kreikkalainen filosofia (Platon, Aristoteles) muokkasi syvästi kristinuskon ja islamin teologiaa.', 'Sammui Rooman julistettua kristinuskon valtionuskonnoksi 380 jaa.'],
+        influences: [
+          { to: 'early_christianity', desc: 'Kreikkalainen filosofia & teologia' },
+          { to: 'islam', desc: 'Aristoteleen filosofia kultakaudella' }
+        ]
+      },
+      {
+        id: 'celtic', icon: '🌿', name: 'Kelttiläinen muinaisusko', short: 'Kelttiläinen muinaisusko',
+        tree: 'oldworld', group: 'extinct', startYear: -500, endYear: 500, status: 'sammunut',
+        region: 'Länsi- ja Keski-Eurooppa, Britannia, Irlanti', approxAdherents: 'Sammunut varhaiskeskiajalla',
+        x: 375, y: 375, w: 155, parents: ['animism'],
+        summary: 'Rautakauden kelttien luonnonläheinen monijumalainen perinne, jonka oppineistoa, tuomareita ja pappeja olivat druidit.',
+        deitiesOrConcepts: 'Lugh, Brigid, Cernunnos, Morrígan; pyhät lehdot (nemeton) ja lähteet.',
+        sacredTexts: 'Suullinen perinne; myöhemmin keskiajalla ylös kirjatut irlantilaiset ja walesilaiset tarustot.',
+        afterlife: 'Tuonpuoleinen (Tír na nÓg) ja antiikin lähteiden mukaan usko sielunvaellukseen.',
+        rituals: 'Vuodenkierron juhlat (Samhain, Beltane, Imbolc, Lughnasadh) ja pyhien lehtojen riitit.',
+        keyFacts: ['Keltit eivät rakentaneet Stonehengeä, vaikka myöhemmät druidit saattoivat vierailla siellä.', 'Samhain-juhla loi pohjan nykyiselle Halloweenille.'],
+        influences: [{ to: 'new_movements', desc: 'Inspiraatio uusdroidismille & wiccalle' }]
+      },
+      {
+        id: 'norse', icon: '🔨', name: 'Skandinaavinen muinaisusko', short: 'Skandinaavinen muinaisusko',
+        tree: 'oldworld', group: 'extinct', startYear: 0, endYear: 1100, status: 'sammunut',
+        region: 'Skandinavia ja Islanti', approxAdherents: 'Sammunut n. 1100 jaa.',
+        x: 475, y: 270, w: 165, parents: ['animism'],
+        summary: 'Pohjolan viikinkiajan aasa- ja vaanijumalten mytologia, jossa maailmanpuu Yggdrasil yhdistää yhdeksän maailmaa.',
+        deitiesOrConcepts: 'Odin (viisaus), Thor (ukkonen), Freija (hedelmällisyys), Loki; kohtalo (wyrd).',
+        sacredTexts: 'Runo-Edda ja Snorri Sturlusonin Proosa-Edda (Islanti, 1200-luku).',
+        afterlife: 'Taistelussa kaatuneet Valhallaan tai Folkvangriin; muut Helheimiin. Lopussa koittaa Ragnarök.',
+        rituals: 'Blót-uhrijuhlat, riimukivet ja laivahautaukset.',
+        keyFacts: ['Viikonpäivien nimet (torstai = Thorin päivä) periytyvät suoraan tästä mytologiasta.', 'Islanti kääntyi kristinuskoon vuonna 1000, Ruotsi 1100-luvulla.'],
+        influences: [{ to: 'new_movements', desc: 'Moderni aasausko (Ásatrú)' }]
+      },
+      {
+        id: 'finnougric', icon: '🐻', name: 'Suomalais-ugrilainen muinaisusko', short: 'Suomalais-ugrilainen',
+        tree: 'oldworld', group: 'extinct', startYear: -2000, endYear: 1600, status: 'sammunut',
+        region: 'Suomi, Karjala, Baltia, Pohjois-Venäjä', approxAdherents: 'Säilynyt kansanperinteessä',
+        x: 565, y: 425, w: 150, parents: ['animism'],
+        summary: 'Pohjoisen havumetsävyöhykkeen luonnonuskonto, jonka keskiössä olivat vainajien kunnioitus, haltijat, ylijumala Ukko ja tietäjälaitos.',
+        deitiesOrConcepts: 'Ukko (taivas ja ukkonen), Tapio (metsä), Ahti (vesi), Väinämöinen, haltijat ja väki.',
+        sacredTexts: 'Kalevalamittainen kansanrunous, loitsut ja myytit maailman synnystä sotkan munasta.',
+        afterlife: 'Tuonela (Manala) mustan virran takana; vainajia kestittiin kekrinä.',
+        rituals: 'Karhunpeijaiset, hiidet ja uhripuut, tietäjän lovi (transsi) ja ukonvakat.',
+        keyFacts: ['Säilyi kristinuskon rinnalla kansanuskona paikoin 1600–1800-luvuille asti.', 'Elias Lönnrotin Kalevala pohjautuu tämän perinteen runoihin.'],
+        influences: []
+      },
+      {
+        id: 'manichaeism', icon: '⚖️', name: 'Manikealaisuus', short: 'Manikealaisuus',
+        tree: 'oldworld', group: 'extinct', startYear: 240, endYear: 1400, status: 'sammunut',
+        region: 'Persia → Silkkitie (Roomasta Kiinaan)', approxAdherents: 'Sammunut n. 1400 jaa.',
+        x: 915, y: 410, w: 130, parents: ['zoroastrianism', 'early_christianity'],
+        summary: 'Profeetta Manin perustama universaali gnostilainen uskonto, joka yhdisti zarathustralaisuuden, kristinuskon ja buddhalaisuuden oppeja.',
+        deitiesOrConcepts: 'Jyrkkä dualismi: Valon kuningaskunta (henki) vastaan Pimeyden kuningaskunta (aine).',
+        sacredTexts: 'Manin seitsemän pyhää kirjaa ja taidokkaat kuvitetut käsikirjoitukset.',
+        afterlife: 'Valon hiukkasten vapautuminen aineen pimeydestä takaisin Valon valtakuntaan.',
+        rituals: 'Kasvisruokavalio, paasto ja valittujen (Electi) askeettinen elämä.',
+        keyFacts: ['Oli vuosisatojen ajan suuri maailmanuskonto Silkkitien varrella ja Uiguurien valtionuskonto.', 'Kirkkoisä Augustinus oli nuoruudessaan manikealainen.'],
+        influences: []
+      },
+
+      // ==================== 2B. AABRAHAMILAISET ====================
+      {
+        id: 'semitic', icon: '🌙', name: 'Muinais-seemiläiset uskonnot', short: 'Muinais-seemiläiset',
+        tree: 'oldworld', group: 'extinct', startYear: -2500, endYear: -500, status: 'sammunut',
+        region: 'Levantti, Kanaan, Arabia', approxAdherents: 'Sammunut n. 500 eaa.',
+        x: 750, y: 730, w: 155, parents: ['mesopotamia'],
+        summary: 'Lähi-idän varhaisten seemiläisten kansojen (kanaanilaiset, foinikialaiset) monijumalainen perinne, josta varhainen jahvismi eriytyi.',
+        deitiesOrConcepts: 'El (ylijumala), Baal (myrsky ja hedelmällisyys), Ašera, Astarte.',
+        sacredTexts: 'Ugaritin savitaulut ja kanaanilaiset myytit.',
+        afterlife: 'Varjomainen tuonpuoleinen (Motin valtakunta).',
+        rituals: 'Vuorenhuippujen pyhät paikat (korkeat paikat) ja vuodenaikojen uhrimenot.',
+        keyFacts: ['Toimi historiallisena kasvualustana israelilaiselle yksijumalaisuudelle.'],
+        influences: []
+      },
+      {
+        id: 'zoroastrianism', icon: '🔥', name: 'Zarathustralaisuus', short: 'Zarathustralaisuus',
+        tree: 'oldworld', group: 'abrahamic', startYear: -1000, endYear: 2026, status: 'elävä',
+        region: 'Persia (Iran), Intian parsit', approxAdherents: 'n. 150 000 – 200 000',
+        x: 900, y: 650, w: 145, parents: ['animism'],
+        summary: 'Profeetta Zarathustran perustama Persian muinainen uskonto, joka toimii aatteellisena siltana indoiranilaisten ja aabrahamilaisten uskontojen välillä.',
+        deitiesOrConcepts: 'Ahura Mazda (viisas luoja) vs. Angra Mainyu (paha henki); tuli puhtauden symbolina.',
+        sacredTexts: 'Avesta ja Gatha-hymnit. Etiikka: "Hyvät ajatukset, hyvät sanat, hyvät teot".',
+        afterlife: 'Sielu ylittää Chinvat-sillan tuomiolle; lopussa hyvä voittaa pahan lopullisesti.',
+        rituals: 'Ikuisen tulen temppelit ja perinteiset Hiljaisuuden tornit.',
+        keyFacts: ['Persian valtakunnan valtionuskonto yli tuhannen vuoden ajan.', 'Vaikutti merkittävästi käsityksiin taivaasta, helvetistä, enkeleistä ja viimeisestä tuomiosta.'],
+        influences: [{ to: 'early_judaism', desc: 'Taivas, helvetti, enkelit & viimeinen tuomio' }]
+      },
+      {
+        id: 'early_judaism', icon: '✡️', name: 'Varhainen juutalaisuus', short: 'Varhainen juutalaisuus',
+        tree: 'oldworld', group: 'abrahamic', startYear: -1000, endYear: 70, status: 'elävä',
+        region: 'Israel & Juudea (Jerusalem)', approxAdherents: 'Jatkuu rabbiinisena juutalaisuutena',
+        x: 720, y: 585, w: 150, parents: ['semitic'],
+        summary: 'Ensimmäisen ja Toisen temppelin ajan juutalaisuus, jolloin eettinen yksijumalaisuus ja liitto yhden Jumalan (JHVH) kanssa muotoutuivat.',
+        deitiesOrConcepts: 'Yksi näkymätön Luoja-Jumala, liitto, kymmenen käskyä ja profeettojen sanoma.',
+        sacredTexts: 'Tanakh (Heprealainen Raamattu), erityisesti Toora (viisi Mooseksen kirjaa).',
+        afterlife: 'Aluksi varjomainen Šeol, myöhemmin Toisen temppelin kaudella usko ylösnousemukseen.',
+        rituals: 'Jerusalemin temppelin uhrimenot, sapatti ja pääsiäinen (Pesah).',
+        keyFacts: ['Suora historiallinen juuri rabbiiniselle juutalaisuudelle, kristinuskolle ja islamille.'],
+        influences: []
+      },
+      {
+        id: 'rabbinic_judaism', icon: '🕎', name: 'Rabbiininen juutalaisuus', short: 'Rabbiininen juutalaisuus',
+        tree: 'oldworld', group: 'abrahamic', startYear: 70, endYear: 2026, status: 'elävä',
+        region: 'Israel, Yhdysvallat, Eurooppa, globaali', approxAdherents: 'n. 15 miljoonaa',
+        x: 600, y: 235, w: 155, parents: ['early_judaism'],
+        summary: 'Jerusalemin toisen temppelin tuhon (70 jaa.) jälkeen syntynyt juutalaisuuden päämuoto, jossa synagogat ja oppineet rabbit korvasivat temppelikultin.',
+        deitiesOrConcepts: 'Yksi Jumala, Tooran opiskelu, Tikkun Olam (maailman korjaaminen).',
+        sacredTexts: 'Toora, Mišna, Talmud ja Halakha (juutalainen laki).',
+        afterlife: 'Painottaa elämää tässä maailmassa; tuleva maailma (Olam Ha-Ba).',
+        rituals: 'Sapatti, košer-ruokasäännöt, bar/bat mitsva, jom kippur ja hanukka.',
+        keyFacts: ['Jakautuu nykyisin mm. ortodoksi-, konservatiivi- ja reformijuutalaisuuteen.'],
+        influences: []
+      },
+      {
+        id: 'early_christianity', icon: '✝️', name: 'Varhaiskristillisyys', short: 'Varhaiskristillisyys',
+        tree: 'oldworld', group: 'abrahamic', startYear: 30, endYear: 325, status: 'elävä',
+        region: 'Välimeri, Rooman valtakunta', approxAdherents: 'Jatkuu kristillisinä kirkkoina',
+        x: 730, y: 455, w: 145, parents: ['early_judaism'],
+        summary: 'Syntyi juutalaisuuden piirissä Jeesus Nasaretilaisen opetusten ympärille ja levisi nopeasti Rooman valtakunnan tieverkostoa pitkin.',
+        deitiesOrConcepts: 'Jeesus Messiaana ja Jumalan Poikana, lähimmäisenrakkaus, armo.',
+        sacredTexts: 'Evankeliumit, Paavalin kirjeet ja Vanha testamentti.',
+        afterlife: 'Ikuinen elämä Jumalan yhteydessä Jeesuksen ylösnousemuksen kautta.',
+        rituals: 'Kaste, ehtoollinen ja sunnuntain jumalanpalvelus.',
+        keyFacts: ['Nikean kirkolliskokous (325 jaa.) vakiinnutti uskontunnustuksen.'],
+        influences: []
+      },
+      {
+        id: 'catholic', icon: '⛪', name: 'Katolinen kirkko', short: 'Katolinen kirkko',
+        tree: 'oldworld', group: 'abrahamic', startYear: 325, endYear: 2026, status: 'elävä',
+        region: 'Eurooppa, Amerikat, Afrikka, globaali', approxAdherents: 'n. 1,38 miljardia',
+        x: 745, y: 235, w: 130, parents: ['early_christianity'],
+        summary: 'Maailman suurin kristillinen kirkkokunta, jonka johtajana toimii Rooman piispa eli paavi.',
+        deitiesOrConcepts: 'Kolmiyhteinen Jumala, apostolinen seuraanto, pyhimykset ja Neitsyt Maria.',
+        sacredTexts: 'Raamattu, kirkon traditio ja Katolisen kirkon katekismus.',
+        afterlife: 'Taivas, kiirastuli (puhdistautuminen) tai kadotus.',
+        rituals: 'Messu ja seitsemän sakramenttia (kaste, ehtoollinen, rippi ym.).',
+        keyFacts: ['Muokkasi Euroopan yliopistolaitosta ja taidetta; levisi 1500-luvulla Amerikkoihin.'],
+        influences: [{ to: 'afroamerican', desc: 'Synkretismi: pyhimykset & orishat' }]
+      },
+      {
+        id: 'orthodox', icon: '☦️', name: 'Ortodoksinen kirkko', short: 'Ortodoksinen kirkko',
+        tree: 'oldworld', group: 'abrahamic', startYear: 1054, endYear: 2026, status: 'elävä',
+        region: 'Itä-Eurooppa, Kreikka, Venäjä, Lähi-itä', approxAdherents: 'n. 220 miljoonaa',
+        x: 650, y: 150, w: 135, parents: ['early_christianity'],
+        summary: 'Vuoden 1054 Suuren skisman myötä läntisestä kirkosta erkaantunut itäinen kristinusko, joka korostaa liturgiaa ja ikoneita.',
+        deitiesOrConcepts: 'Kolmiyhteinen Jumala, jumalaistuminen (theosis), kirkkoisien traditio.',
+        sacredTexts: 'Raamattu, kirkkoisien kirjoitukset ja jumalallinen liturgia.',
+        afterlife: 'Ikuinen kasvu Jumalan rakkaudessa ja valossa.',
+        rituals: 'Ikonien kunnioitus, suitsutus, paastot ja pääsiäisyön liturgia.',
+        keyFacts: ['Maailman toiseksi suurin kristillinen kirkkokunta.'],
+        influences: []
+      },
+      {
+        id: 'protestant', icon: '📖', name: 'Protestanttisuus', short: 'Protestanttisuus',
+        tree: 'oldworld', group: 'abrahamic', startYear: 1517, endYear: 2026, status: 'elävä',
+        region: 'Pohjois-Eurooppa, P-Amerikka, Afrikka, globaali', approxAdherents: 'n. 900 miljoonaa',
+        x: 755, y: 95, w: 135, parents: ['catholic'],
+        summary: 'Martti Lutherin ja uskonpuhdistuksen (1517) myötä katolisesta kirkosta irtaantunut laaja kirkkoperhe.',
+        deitiesOrConcepts: 'Yksin Raamattu (Sola Scriptura), yksin armosta, yksin uskosta, yleinen pappeus.',
+        sacredTexts: 'Raamattu kansankielellä ja tunnustuskirjat.',
+        afterlife: 'Pelastus yksin armosta uskon kautta; kiirastulioppi hylättiin.',
+        rituals: 'Saarna, kaste, ehtoollinen ja virsilaulu.',
+        keyFacts: ['Sisältää luterilaisuuden, reformoidut, anglikaanit, baptistit, metodistit ja helluntailaisuuden.'],
+        influences: []
+      },
+      {
+        id: 'islam', icon: '☪️', name: 'Islam', short: 'Islam',
+        tree: 'oldworld', group: 'abrahamic', startYear: 610, endYear: 2026, status: 'elävä',
+        region: 'Arabian niemimaa → Lähi-itä, Afrikka, Aasia', approxAdherents: 'n. 2,0 miljardia',
+        x: 855, y: 345, w: 115, parents: ['early_judaism', 'early_christianity'],
+        summary: 'Profeetta Muhammadin Mekassa ja Medinassa julistama yksijumalainen maailmanuskonto, joka liittyy suoraan Aabrahamin perinteeseen.',
+        deitiesOrConcepts: 'Allah (yksi ja jakamaton Jumala — Tawhid), profeetat Aabrahamista ja Jeesuksesta Muhammadiin.',
+        sacredTexts: 'Koraani (Jumalan lopullinen ilmoitus) ja Sunna/Hadith.',
+        afterlife: 'Viimeinen tuomio, tekojen punnitus, Paratiisi (Jannah) ja Helvetti (Jahannam).',
+        rituals: 'Viisi pilaria: uskontunnustus, viisi päivittäistä rukousta, almuvero, ramadan-paasto ja pyhiinvaellus Mekkaan.',
+        keyFacts: ['Keskiajan islamilainen kultakausi kehitti matematiikkaa, tähtitiedettä ja lääketiedettä.'],
+        influences: []
+      },
+      {
+        id: 'sunni', icon: '🕌', name: 'Sunni-islam', short: 'Sunni-islam',
+        tree: 'oldworld', group: 'abrahamic', startYear: 632, endYear: 2026, status: 'elävä',
+        region: 'Lähi-itä, Pohjois-Afrikka, Etelä- & Kaakkois-Aasia', approxAdherents: 'n. 85–90 % muslimeista',
+        x: 840, y: 200, w: 110, parents: ['islam'],
+        summary: 'Islamin suurin päähaara, joka korostaa yhteisön konsensusta, profeetan esikuvaa (Sunna) ja neljää lakikoulukuntaa.',
+        deitiesOrConcepts: 'Tawhid, yhteisön (Umma) konsensus, neljä oikeuskoulukuntaa.',
+        sacredTexts: 'Koraani ja kuusi kanonista hadith-kokoelmaa.',
+        afterlife: 'Viimeinen tuomio ja Jumalan armo.',
+        rituals: 'Islamin viisi pilaria ja perjantairukous moskeijassa.',
+        keyFacts: ['Hallitseva perinne mm. Indonesiassa, Egyptissä, Turkissa ja Saudi-Arabiassa.'],
+        influences: [{ to: 'sikhism', desc: 'Yksijumalaisuus & mystinen vuorovaikutus Punjabissa' }]
+      },
+      {
+        id: 'shia', icon: '🌙', name: 'Shia-islam', short: 'Shia-islam',
+        tree: 'oldworld', group: 'abrahamic', startYear: 632, endYear: 2026, status: 'elävä',
+        region: 'Iran, Irak, Azerbaidžan, Libanon', approxAdherents: 'n. 10–15 % muslimeista',
+        x: 940, y: 205, w: 105, parents: ['islam'],
+        summary: 'Islamin toinen päähaara, jonka mukaan hengellinen johtajuus kuului profeetan serkulle Alille ja hänen jälkeläisilleen (imaamit).',
+        deitiesOrConcepts: 'Imaamien hengellinen auktoriteetti, oikeudenmukaisuus ja Kätketyn imaamin (Mahdi) odotus.',
+        sacredTexts: 'Koraani ja imaamien opetukset (mm. Nahj al-Balagha).',
+        afterlife: 'Viimeinen tuomio ja Mahdin paluu oikeudenmukaisuuden tuojana.',
+        rituals: 'Viisi pilaria sekä Ashura-muistojuhla Karbalan taistelun muistoksi.',
+        keyFacts: ['Valtauskonto Iranissa ja enemmistönä Irakissa sekä Azerbaidžanissa.'],
+        influences: []
+      },
+      {
+        id: 'sufism', icon: '🌀', name: 'Sufilaisuus', short: 'Sufilaisuus',
+        tree: 'oldworld', group: 'abrahamic', startYear: 700, endYear: 2026, status: 'elävä',
+        region: 'Koko islamilainen maailma', approxAdherents: 'Miljoonia molemmissa päähaaroissa',
+        x: 880, y: 118, w: 110, parents: ['sunni', 'shia'],
+        summary: 'Islamin mystinen ulottuvuus, joka etsii välitöntä sisäistä yhteyttä ja rakkautta Jumalaan (esim. pyörivät dervissit).',
+        deitiesOrConcepts: 'Jumalallinen rakkaus, minuuden sulautuminen (fanaa) Jumalan läsnäoloon.',
+        sacredTexts: 'Mystinen runous (Rumi, Hafiz, Ibn Arabi).',
+        afterlife: 'Sielun ikuinen yhdistyminen Rakastettuun (Jumalaan).',
+        rituals: 'Dhikr (Jumalan nimien muistelu), musiikki ja pyörivä tanssi (Sema).',
+        keyFacts: ['Keskeinen rooli islamin rauhanomaisessa leviämisessä Aasiaan ja Afrikkaan.'],
+        influences: []
+      },
+      {
+        id: 'bahai', icon: '✴️', name: 'Bahá\'í-uskonto', short: 'Bahá\'í-uskonto',
+        tree: 'oldworld', group: 'abrahamic', startYear: 1863, endYear: 2026, status: 'elävä',
+        region: 'Syntyi Persiassa → maailmanlaajuinen', approxAdherents: 'n. 5–8 miljoonaa',
+        x: 985, y: 95, w: 120, parents: ['shia'],
+        summary: 'Bahá\'u\'lláhin 1800-luvulla Persiassa perustama itsenäinen uskonto, joka opettaa kaikkien suurten uskontojen ja koko ihmiskunnan ykseyttä.',
+        deitiesOrConcepts: 'Jumalan ykseys, uskontojen jatkuva ilmoitus (Buddha, Jeesus, Muhammad, Bahá\'u\'lláh).',
+        sacredTexts: 'Kitáb-i-Aqdas ja Bahá\'u\'lláhin kirjoitukset.',
+        afterlife: 'Sielun ikuinen henkinen kehitys kohti Jumalaa kuoleman jälkeen.',
+        rituals: 'Päivittäinen rukous, 19 päivän juhla ja maailmanrauhan edistäminen.',
+        keyFacts: ['Korostaa sukupuolten tasa-arvoa sekä tieteen ja uskonnon sopusointua.'],
+        influences: []
+      },
+
+      // ==================== 2C. DHARMISET ====================
+      {
+        id: 'vedic', icon: '🕉️', name: 'Veda-uskonto', short: 'Veda-uskonto',
+        tree: 'oldworld', group: 'dharmic', startYear: -1500, endYear: -500, status: 'sammunut',
+        region: 'Pohjois-Intia', approxAdherents: 'Kehittyi hindulaisuudeksi',
+        x: 1080, y: 655, w: 125, parents: ['indus', 'animism'],
+        summary: 'Intian vanhin kirjallinen uskontokerrostuma, jonka uhrirituaaleista ja filosofisista Upanishadeista kaikki dharmiset uskonnot kasvoivat.',
+        deitiesOrConcepts: 'Indra, Agni (tuli), Soma, Brahman (maailmansielu), Atman (yksilösielu).',
+        sacredTexts: 'Neljä Veda-kirjaa (Rigveda ym.) ja Upanishadit.',
+        afterlife: 'Karman lain ja jälleensyntymisen (samsara) käsitteet muotoutuivat myöhäisellä Veda-kaudella.',
+        rituals: 'Tuliuhrit (Yajna) ja sanskritinkielisten hymnin lausunta.',
+        keyFacts: ['Loi yhteisen filosofisen sanaston hindulaisuudelle, buddhalaisuudelle ja jainalaisuudelle.'],
+        influences: []
+      },
+      {
+        id: 'hinduism', icon: '🪷', name: 'Hindulaisuus', short: 'Hindulaisuus',
+        tree: 'oldworld', group: 'dharmic', startYear: -500, endYear: 2026, status: 'elävä',
+        region: 'Intia, Nepal, Bali', approxAdherents: 'n. 1,2 miljardia',
+        x: 1075, y: 470, w: 120, parents: ['vedic'],
+        summary: 'Maailman vanhin elävä suuri uskontoperhe (Sanatana Dharma), joka yhdistää moninaisia filosofioita, joogaa ja jumalkultteja.',
+        deitiesOrConcepts: 'Brahman, Brahma, Vishnu, Shiva, Shakti; dharma (velvollisuus), karma ja moksha.',
+        sacredTexts: 'Bhagavad Gita, Mahabharata, Ramayana, Puranat ja Upanishadit.',
+        afterlife: 'Jälleensyntymisen kierto (samsara) karman mukaan; päämääränä vapautuminen (moksha).',
+        rituals: 'Puja-palvonta, jooga, meditaatio, Diwali-valonjuhla ja pyhiinvaellus Gangesille.',
+        keyFacts: ['Ei yhtä perustajaa tai yhtä oppia, vaan rikas ja monimuotoinen perinteiden verkosto.'],
+        influences: []
+      },
+      {
+        id: 'jainism', icon: '✋', name: 'Jainalaisuus', short: 'Jainalaisuus',
+        tree: 'oldworld', group: 'dharmic', startYear: -500, endYear: 2026, status: 'elävä',
+        region: 'Intia', approxAdherents: 'n. 4,5 miljoonaa',
+        x: 1030, y: 315, w: 115, parents: ['vedic'],
+        summary: 'Mahaviran uudistama ankaran väkivallattomuuden (Ahimsa) ja askeesin uskonto, joka hylkäsi kastijärjestelmän.',
+        deitiesOrConcepts: '24 Tirthankaraa (opettajaa), Ahimsa (kaiken elämän kunnioitus), ei luojajumalaa.',
+        sacredTexts: 'Agama-kirjoitukset; viisi suurta lupausta.',
+        afterlife: 'Sielun (jiva) täydellinen puhdistuminen karman hiukkasista ja vapautuminen.',
+        rituals: 'Tiukka kasvisruokavalio, meditaatio ja paasto.',
+        keyFacts: ['Vaikutti syvästi Mahatma Gandhin väkivallattomaan vastarintaan.'],
+        influences: []
+      },
+      {
+        id: 'buddhism', icon: '☸️', name: 'Buddhalaisuus', short: 'Buddhalaisuus',
+        tree: 'oldworld', group: 'dharmic', startYear: -500, endYear: 2026, status: 'elävä',
+        region: 'Syntyi Intiassa → koko Aasia', approxAdherents: 'n. 520 miljoonaa',
+        x: 1190, y: 460, w: 125, parents: ['vedic'],
+        summary: 'Siddhartha Gautaman (Buddha) perustama vapautumisoppi kärsimyksen voittamisesta viisauden, etiikan ja meditaation avulla.',
+        deitiesOrConcepts: 'Neljä jaloa totuutta, Jalo kahdeksanosainen polku, myötätunto, pysymättömyys.',
+        sacredTexts: 'Tipitaka (Pali-kaanon) ja Mahayana-sutrat.',
+        afterlife: 'Jälleensyntymisen ketju, josta vapaudutaan valaistumalla (Nirvana).',
+        rituals: 'Meditaatio, luostariyhteisön (Sangha) tukeminen ja Vesak-juhla.',
+        keyFacts: ['Levisi Silkkitietä ja merireittejä pitkin koko Itä- ja Kaakkois-Aasiaan.'],
+        influences: []
+      },
+      {
+        id: 'theravada', icon: '🏯', name: 'Theravada-buddhalaisuus', short: 'Theravada',
+        tree: 'oldworld', group: 'dharmic', startYear: -250, endYear: 2026, status: 'elävä',
+        region: 'Sri Lanka, Thaimaa, Myanmar, Kambodža', approxAdherents: 'n. 150 miljoonaa',
+        x: 1140, y: 270, w: 110, parents: ['buddhism'],
+        summary: '"Vanhimpien oppi" — buddhalaisuuden varhaisin säilynyt päähaara, joka painottaa luostarielämää ja yksilöllistä valaistumista.',
+        deitiesOrConcepts: 'Historiallinen Buddha opettajana, Arhat-ihanne, Vipassana-meditaatio.',
+        sacredTexts: 'Pali-kaanon (Tipitaka).',
+        afterlife: 'Vapautuminen jälleensyntymisestä (Nirvana).',
+        rituals: 'Munkkien aamukierros (almut), temppelivierailut ja meditaatioretriitit.',
+        keyFacts: ['Hallitseva uskonto Kaakkois-Aasian mantereella ja Sri Lankassa.'],
+        influences: []
+      },
+      {
+        id: 'mahayana', icon: '⛩️', name: 'Mahayana-buddhalaisuus (mm. Zen)', short: 'Mahayana & Zen',
+        tree: 'oldworld', group: 'dharmic', startYear: 100, endYear: 2026, status: 'elävä',
+        region: 'Kiina, Korea, Japani, Vietnam', approxAdherents: 'n. 350 miljoonaa',
+        x: 1245, y: 255, w: 125, parents: ['buddhism'],
+        summary: '"Suuri vaunu" — korostaa myötätuntoa ja Bodhisattva-ihannetta (valaistunut olento, joka auttaa kaikkia muita vapautumaan).',
+        deitiesOrConcepts: 'Bodhisattvat (esim. Avalokiteshvara), tyhjyys (Shunyata), Buddha-luonto.',
+        sacredTexts: 'Lootussutra, Sydänsutra; haaroina mm. Chan/Zen ja Puhtaan maan buddhalaisuus.',
+        afterlife: 'Uudelleensyntyminen Puhtaaseen maahan tai välitön herääminen tässä hetkessä (Zen).',
+        rituals: 'Zazen-istumameditaatio, koanit, mantrat ja teeseremoniat.',
+        keyFacts: ['Muokkasi syvästi Itä-Aasian taidetta, arkkitehtuuria ja filosofiaa.'],
+        influences: []
+      },
+      {
+        id: 'vajrayana', icon: '🔔', name: 'Vajrayana (Tiibetinbuddhalaisuus)', short: 'Vajrayana (Tiibet)',
+        tree: 'oldworld', group: 'dharmic', startYear: 700, endYear: 2026, status: 'elävä',
+        region: 'Tiibet, Bhutan, Mongolia', approxAdherents: 'n. 20 miljoonaa',
+        x: 1210, y: 145, w: 130, parents: ['mahayana'],
+        summary: 'Tiibetinbuddhalaisuus ("Timanttivaunu"), joka yhdistää mahayanan filosofiaan tantrisia harjoituksia, mantroja ja mandaloita.',
+        deitiesOrConcepts: 'Lama (opettaja), myötätunnon ruumiillistuma Dalai-lama, bardo-välitilat.',
+        sacredTexts: 'Tiibetiläinen kuolleiden kirja (Bardo Thodol), Kangyur ja Tengyur.',
+        afterlife: 'Kuolemanjälkeinen välitila (bardo), jossa tietoisuus voi saavuttaa vapautumisen.',
+        rituals: 'Rukousmyllyt, hiekkamandalat, mantrat (Om Mani Padme Hum) ja luostarielämä.',
+        keyFacts: ['Yhdisti intialaisen buddhalaisuuden ja Tiibetin alkuperäisen Bön-perinteen.'],
+        influences: []
+      },
+      {
+        id: 'sikhism', icon: '☬', name: 'Sikhiläisyys', short: 'Sikhiläisyys',
+        tree: 'oldworld', group: 'dharmic', startYear: 1500, endYear: 2026, status: 'elävä',
+        region: 'Punjab (Intia & Pakistan), globaali', approxAdherents: 'n. 25–30 miljoonaa',
+        x: 1085, y: 118, w: 115, parents: ['hinduism'],
+        summary: 'Guru Nanakin 1500-luvulla Punjabissa perustama yksijumalainen uskonto, joka korostaa kaikkien ihmisten tasa-arvoa ja kastittomuutta.',
+        deitiesOrConcepts: 'Yksi muodoton Jumala (Waheguru), kymmenen gurua, rehellinen työ ja jakaminen.',
+        sacredTexts: 'Guru Granth Sahib (kunnioitetaan ikuisena Guruna).',
+        afterlife: 'Sielun vapautuminen kiertokulusta ja yhdistyminen Jumalaan.',
+        rituals: 'Gurdwara-temppeli, kaikille ilmainen yhteisöateria (Langar) ja viisi K:ta.',
+        keyFacts: ['Syntyi hindulaisuuden ja islamin kohtaamisalueella, mutta on täysin itsenäinen uskonto.'],
+        influences: []
+      },
+
+      // ==================== 2D. ITÄ-AASIA & MODERNIT ====================
+      {
+        id: 'ancient_china', icon: '🐉', name: 'Muinaiskiinalainen uskonto', short: 'Muinaiskiinalainen',
+        tree: 'oldworld', group: 'eastasia', startYear: -2000, endYear: -500, status: 'sammunut',
+        region: 'Kiina (Shang- & Zhou-dynastiat)', approxAdherents: 'Kehittyi taolaisuudeksi & konfusiolaisuudeksi',
+        x: 1355, y: 700, w: 145, parents: ['animism'],
+        summary: 'Kiinan pronssikauden uskonnollinen pohja: esivanhempien palvonta, ennustusluut, Yin-Yang ja Taivaan mandaatti (Tian).',
+        deitiesOrConcepts: 'Shangdi / Tian (Taivas), Yin ja Yang, esivanhempien henget.',
+        sacredTexts: 'I Ching (Muutosten kirja) ja oraakkeliluukirjoitukset.',
+        afterlife: 'Esivanhempien henget valvovat ja suojelevat sukuaan Taivaan yhteydessä.',
+        rituals: 'Ennustaminen kilpikonnan kuorista ja pronssiastioiden uhrit.',
+        keyFacts: ['Loi yhteisen perustan sekä taolaisuudelle että konfusiolaisuudelle.'],
+        influences: []
+      },
+      {
+        id: 'taoism', icon: '☯️', name: 'Taolaisuus', short: 'Taolaisuus',
+        tree: 'oldworld', group: 'eastasia', startYear: -500, endYear: 2026, status: 'elävä',
+        region: 'Kiina, Taiwan, Itä-Aasia', approxAdherents: 'Satoja miljoonia (osana kiinalaista perinnettä)',
+        x: 1330, y: 515, w: 115, parents: ['ancient_china'],
+        summary: 'Laozin ja Zhuangzin opetuksiin pohjautuva perinne, joka opettaa elämään sopusoinnussa maailmankaikkeuden luonnollisen virran (Tao) kanssa.',
+        deitiesOrConcepts: 'Tao (Tie), Yin-Yang, Wu wei (pakoton toiminta), Qi (elämänenergia).',
+        sacredTexts: 'Daodejing (Taon ja hyveen kirja) ja Zhuangzi.',
+        afterlife: 'Kuolema on luonnollinen paluu Taon virtaan; kansantaolaisuudessa tavoitellaan kuolemattomuutta.',
+        rituals: 'Qigong, taiji, fengshui ja temppeliseremoniat.',
+        keyFacts: ['Yksi Itä-Aasian "kolmesta opista" konfusiolaisuuden ja buddhalaisuuden rinnalla.'],
+        influences: []
+      },
+      {
+        id: 'confucianism', icon: '📜', name: 'Konfusiolaisuus', short: 'Konfusiolaisuus',
+        tree: 'oldworld', group: 'eastasia', startYear: -500, endYear: 2026, status: 'elävä',
+        region: 'Kiina, Korea, Japani, Vietnam', approxAdherents: 'Syvä kulttuurinen vaikutus yli miljardilla',
+        x: 1430, y: 450, w: 125, parents: ['ancient_china'],
+        summary: 'Kungfutsen (551–479 eaa.) eettinen ja yhteiskunnallinen filosofia, joka painottaa inhimillisyyttä (Ren), koulutusta ja perheen harmoniaa.',
+        deitiesOrConcepts: 'Ren (inhimillisyys), Li (oikea käytös/rituaalit), lasten kunnioitus vanhempia kohtaan.',
+        sacredTexts: 'Keskustelut (Lunyu) ja Neljä kirjaa.',
+        afterlife: 'Keskittyy tämän elämän etiikkaan; esivanhempia kunnioitetaan rituaalein.',
+        rituals: 'Esivanhempien muistaminen, koulutuksen arvostus ja yhteiskunnallinen harmonia.',
+        keyFacts: ['Muokkasi vuosituhansien ajan Itä-Aasian virkamieskokeita, hallintoa ja arvoja.'],
+        influences: []
+      },
+      {
+        id: 'shinto', icon: '⛩️', name: 'Shintolaisuus', short: 'Shintolaisuus',
+        tree: 'oldworld', group: 'eastasia', startYear: -300, endYear: 2026, status: 'elävä',
+        region: 'Japani', approxAdherents: 'n. 80–100 miljoonaa (synkretistisesti Japanissa)',
+        x: 1415, y: 305, w: 120, parents: ['animism'],
+        summary: 'Japanin alkuperäinen luonnonuskonto ("jumalten tie"), jossa kunnioitetaan luonnossa, vuorissa ja esivanhemmissa asuvia henkiä (kami).',
+        deitiesOrConcepts: 'Kamit (luonnonhenget), auringonjumalatar Amaterasu, rituaalinen puhtaus.',
+        sacredTexts: 'Kojiki ja Nihon Shoki (700-luku).',
+        afterlife: 'Vainajista tulee sukua suojelevia kameja; Japanissa hautajaiset ovat yleensä buddhalaisia.',
+        rituals: 'Punaiset torii-portit, käsien pesu pyhäköllä, matsuri-juhlat.',
+        keyFacts: ['Elää saumattomassa synkretismissä buddhalaisuuden kanssa modernissa Japanissa.'],
+        influences: []
+      },
+      {
+        id: 'new_movements', icon: '✨', name: 'Uudet uskonnolliset liikkeet & uuspakanuus', short: 'Uudet liikkeet & uuspakanuus',
+        tree: 'oldworld', group: 'modern', startYear: 1800, endYear: 2026, status: 'elävä',
+        region: 'Maailmanlaajuinen', approxAdherents: 'Kymmeniä miljoonia maailmanlaajuisesti',
+        x: 475, y: 120, w: 185, parents: ['celtic', 'norse', 'egypt'],
+        summary: 'Modernin ajan henkiset liikkeet ja muinaisten perinteiden symbolinen elvyttäminen: wicca, uusdroidismi, kemetismi (egyptiläinen), aasausko ja teosofia.',
+        deitiesOrConcepts: 'Luonnonkierron pyhyys, historiallisten jumalten moderni tulkinta, henkilökohtainen henkisyys.',
+        sacredTexts: 'Monimuotoiset modernit teokset ja historialliset mytologiat.',
+        afterlife: 'Vaihtelee jälleensyntymisestä luonnon kiertokulkuun ("Kesämaa").',
+        rituals: 'Vuodenpyörän juhlat (päivänseisaukset ja tasaukset), meditaatio.',
+        keyFacts: ['Osoittaa, kuinka sammuneetkin muinaiset symbolit (Egypti, Stonehenge, viikingit) elävät nykyaikana.'],
+        influences: []
+      },
+
+      // ==================== 3. MESOAMERIKAN ITSENÄINEN PUU ====================
+      {
+        id: 'olmec', icon: '🗿', name: 'Olmeekit', short: 'Olmeekit',
+        tree: 'mesoamerica', group: 'mesoamerica', startYear: -1500, endYear: -400, status: 'sammunut',
+        region: 'Meksikonlahden rannikko', approxAdherents: 'Sammunut n. 400 eaa.',
+        x: 1625, y: 690, w: 120, parents: ['animism'],
+        summary: 'Mesoamerikan "äitikulttuuri", joka kehittyi täysin itsenäisesti ilman yhteyttä Vanhaan maailmaan.',
+        deitiesOrConcepts: 'Jaguaarijumala, sade- ja maissijumalat, šamaanihallitsijat.',
+        sacredTexts: 'Valtavat basalttipäät, jadepatsaat ja varhaiset kalenterimerkinnät.',
+        afterlife: 'Šamanistinen yhteys jaguaarihenkeen ja aliseen maailmaan.',
+        rituals: 'Rituaalinen kumipallopeli ja temppelikeskukset (La Venta, San Lorenzo).',
+        keyFacts: ['Loi rituaalisen pallopelin ja kalenteriperustan mayoille ja atsteekeille.'],
+        influences: []
+      },
+      {
+        id: 'maya', icon: '🌽', name: 'Mayat', short: 'Mayat',
+        tree: 'mesoamerica', group: 'mesoamerica', startYear: -1000, endYear: 1500, status: 'sammunut',
+        region: 'Jukatan, Guatemala, Belize', approxAdherents: 'Valtionuskonto sammui; kansanperinne elää',
+        x: 1590, y: 495, w: 115, parents: ['olmec'],
+        summary: 'Kehittivät yhden muinaisen maailman tarkimmista tähtitieteellisistä kalentereista ja rikkaan mytologian porraspyramidien ympärille.',
+        deitiesOrConcepts: 'Kukulkan (sulkakäärme), Itzamná, maissijumala, kosmiset aikasyklit.',
+        sacredTexts: 'Popol Vuh -luomiseepos (ihmiset luotiin maissista) ja Dresdenin koodeksi.',
+        afterlife: 'Monitasoinen alamaailma (Xibalba), jonka halki sielun on kuljettava.',
+        rituals: 'Tähtitieteelliset seremoniat, cenote-kaivojen uhrit ja pallopeli.',
+        keyFacts: ['Eri uskonto ja kulttuuri kuin atsteekit, vaikka juuret ovat samassa Mesoamerikassa.'],
+        influences: []
+      },
+      {
+        id: 'teotihuacan', icon: '🐍', name: 'Teotihuacán & Tolteekit', short: 'Teotihuacán & Tolteekit',
+        tree: 'mesoamerica', group: 'mesoamerica', startYear: 100, endYear: 1150, status: 'sammunut',
+        region: 'Keski-Meksiko', approxAdherents: 'Sammunut n. 1150 jaa.',
+        x: 1690, y: 375, w: 155, parents: ['olmec'],
+        summary: 'Teotihuacánin valtavat Auringon ja Kuun pyramidit sekä tolteekkien soturimytologia loivat Sulkakäärmeen (Quetzalcoatl) suuren kultin.',
+        deitiesOrConcepts: 'Quetzalcoatl (Sulkakäärme — viisaus ja tuuli), Tlaloc (sade).',
+        sacredTexts: 'Seinämaalaukset, pyramidit ja suullinen tolteekkiperinne.',
+        afterlife: 'Sateenjumala Tlalocin vehreä paratiisi (Tlalocan).',
+        rituals: 'Suuret temppelikulkueet Kuolleiden kadulla Teotihuacánissa.',
+        keyFacts: ['Toimi suorana mytologisena esikuvana atsteekkien valtakunnalle.'],
+        influences: []
+      },
+      {
+        id: 'aztec', icon: '☀️', name: 'Atsteekit (Mexica)', short: 'Atsteekit',
+        tree: 'mesoamerica', group: 'mesoamerica', startYear: 1300, endYear: 1521, status: 'sammunut',
+        region: 'Keski-Meksiko (Tenochtitlán)', approxAdherents: 'Katkesi espanjalaisten valloitukseen 1521',
+        x: 1640, y: 220, w: 125, parents: ['teotihuacan', 'maya'],
+        summary: 'Yhdistivät aiempien kulttuurien jumalat omaan aurinko- ja sotajumalaansa Huitzilopochtliin. Valtionuskonto päättyi Tenochtitlánin tuhoon 1521.',
+        deitiesOrConcepts: 'Huitzilopochtli (aurinko/sota), Quetzalcoatl, Tezcatlipoca, Coatlicue.',
+        sacredTexts: 'Kuvakirjoituskoodeksit ja Aurinkokivi (Piedra del Sol).',
+        afterlife: 'Viidennen auringon kosmologia: kuolemantapa määritti tuonpuoleisen (Mictlán, Tlalocan tai Auringon seura).',
+        rituals: 'Templo Mayorin seremoniat, uuden tulen juhla (52 vuoden välein) ja ihmisuhrit auringon liikkeessä pitämiseksi.',
+        keyFacts: ['Uskoivat maailman tuhoutuneen neljästi ennen nykyistä "Viidettä aurinkoa".', 'Jätti jälkensä Meksikon kansallissymboleihin ja Kuolleiden päivään.'],
+        influences: []
+      },
+
+      // ==================== 4. ANDIEN ITSENÄINEN PUU ====================
+      {
+        id: 'chavin', icon: '⛰️', name: 'Chavín & Moche', short: 'Chavín & Moche',
+        tree: 'andes', group: 'andes', startYear: -900, endYear: 700, status: 'sammunut',
+        region: 'Andien vuoristo & Perun rannikko', approxAdherents: 'Sammunut n. 700 jaa.',
+        x: 1845, y: 580, w: 135, parents: ['animism'],
+        summary: 'Etelä-Amerikan Andien varhaiset korkeakulttuurit, jotka kehittyivät täysin erillään sekä Mesoamerikasta että Vanhasta maailmasta.',
+        deitiesOrConcepts: 'Sauvajumala, jaguaari- ja kondorisymbolit, vuorten henget (Apu).',
+        sacredTexts: 'Chavín de Huántarin kiviveistokset ja Moche-keramiikka.',
+        afterlife: 'Rikkaat hautaukset (esim. Sipánin herra) tuonpuoleista varten.',
+        rituals: 'Temppeliseremoniat, vesikanavien akustiset rituaalit.',
+        keyFacts: ['Loi Andien temppeli- ja luonnonvoimakulttien perustan.'],
+        influences: []
+      },
+      {
+        id: 'inca', icon: '🌞', name: 'Inkat', short: 'Inkat (Inti & Pachamama)',
+        tree: 'andes', group: 'andes', startYear: 1200, endYear: 1533, status: 'sammunut',
+        region: 'Andit (Peru, Bolivia, Ecuador, Chile)', approxAdherents: 'Valtionuskonto sammui 1533; Pachamama elää',
+        x: 1845, y: 245, w: 155, parents: ['chavin'],
+        summary: 'Etelä-Amerikan suurimman muinaisen valtakunnan (Tawantinsuyu) valtionuskonto, joka päättyi espanjalaisten valloitukseen 1533.',
+        deitiesOrConcepts: 'Viracocha (luoja), Inti (aurinkojumala, jonka poikana hallitsijaa pidettiin), Pachamama (Äiti Maa).',
+        sacredTexts: 'Ei aakkoskirjoitusta; quipu-solmukirjoitus ja Cuscon kultainen Coricancha-temppeli.',
+        afterlife: 'Kuninkaalliset muumiot säilytettiin ja tuotiin mukaan juhliin neuvoa antamaan.',
+        rituals: 'Inti Raymi (talvipäivänseisauksen aurinkojuhla) ja vuorenhuippujen pyhäköt.',
+        keyFacts: ['Pachamaman kunnioitus elää yhä vahvana synkretistisenä osana Andien katolilaisuutta.'],
+        influences: []
+      },
+
+      // ==================== 5. OSEANIAN & P-AMERIKAN PUU ====================
+      {
+        id: 'dreamtime', icon: '🌌', name: 'Australian aboriginaalien Uniaika', short: 'Australian Uniaika',
+        tree: 'oceania', group: 'oceania', startYear: -40000, endYear: 2026, status: 'elävä',
+        region: 'Australia', approxAdherents: 'Elävä alkuperäiskansojen perinne',
+        x: 2045, y: 745, w: 150, parents: ['animism'],
+        summary: 'Maailman vanhin katkeamaton uskonnollinen ja kulttuurinen perinne. "Uniaika" (Dreamtime) on ikuinen luomisen aika, joka on läsnä aina.',
+        deitiesOrConcepts: 'Esivanhempien luomisolennot (mm. Sateenkaarikäärme), maan ja ihmisen ykseys.',
+        sacredTexts: 'Laululinjat (Songlines), kalliotaide ja pyhät paikat (kuten Uluru).',
+        afterlife: 'Henki palaa omaan pyhään maahansa ja liittyy esivanhempien luomisvoimaan.',
+        rituals: 'Corroboree-seremoniat, didgeridoo ja laululinjojen ylläpito.',
+        keyFacts: ['Yli 40 000 – 50 000 vuotta katkeamatonta jatkumoa.'],
+        influences: []
+      },
+      {
+        id: 'polynesia', icon: '🌊', name: 'Polynesian Mana & Tapu', short: 'Polynesian Mana & Tapu',
+        tree: 'oceania', group: 'oceania', startYear: -1000, endYear: 2026, status: 'elävä',
+        region: 'Tyynimeri (Havaiji, Tahiti, Uusi-Seelanti / Maorit)', approxAdherents: 'Elää osana polynesialaista kulttuuria',
+        x: 2045, y: 495, w: 160, parents: ['dreamtime'],
+        summary: 'Tyynenmeren merenkulkijakansojen yhteinen kosmologia, jonka ytimessä ovat pyhä voima (Mana) ja pyhä rajoitus/kielto (Tapu).',
+        deitiesOrConcepts: 'Ranginui (Taivasisä) & Papatūānuku (Maaäiti), Tangaroa (meri), Mana ja Tapu.',
+        sacredTexts: 'Suulliset sukupuut (whakapapa), marae-temppelit ja tähtinavigointi.',
+        afterlife: 'Henget matkaavat esivanhempien alkukotiin (Hawaiki).',
+        rituals: 'Haka, karakia-rukoukset ja tapu-sääntöjen noudattaminen.',
+        keyFacts: ['Sana "tabu" (tapu) tuli suoraan tästä perinteestä maailman kieliin.'],
+        influences: []
+      },
+      {
+        id: 'north_america', icon: '🦅', name: 'Pohjois-Amerikan alkuperäisperinteet', short: 'P-Amerikan perinteet',
+        tree: 'oceania', group: 'oceania', startYear: -10000, endYear: 2026, status: 'elävä',
+        region: 'Pohjois-Amerikka (tasangot, metsät, arktis)', approxAdherents: 'Satoja eläviä kansakuntia',
+        x: 2045, y: 265, w: 160, parents: ['animism'],
+        summary: 'Satojen alkuperäiskansojen moninainen perinne, jossa korostuvat Suuri Henki, luonnon tasapaino ja kaikkien elollisten sukulaisuus.',
+        deitiesOrConcepts: 'Wakan Tanka / Gitche Manitou (Suuri Henki), Äiti Maa, toteemieläimet.',
+        sacredTexts: 'Suulliset luomistarinat ja lääkintäpyörän (Medicine Wheel) symboliikka.',
+        afterlife: 'Sielu matkaa Linnunrataa pitkin esivanhempien maahan.',
+        rituals: 'Hikimaja, aurinkotanssi, näynetsintä (Vision Quest) ja powwow.',
+        keyFacts: ['Vaikuttanut merkittävästi moderniin ekologiseen ajatteluun.'],
+        influences: []
+      }
+    ];
+
+    const R_MAP = Object.fromEntries(RELIGIONS.map(r => [r.id, r]));
+
+    // Koostetaan kaikki epäsuorat kulttuurivaikutukset yhdeksi listaksi
+    const ALL_INFLUENCES = [];
+    RELIGIONS.forEach(r => {
+      (r.influences || []).forEach(inf => {
+        ALL_INFLUENCES.push({ from: r.id, to: inf.to, desc: inf.desc });
+      });
+    });
+
+    // =========================================================================
+    // 2. TEEMA, LOCALSTORAGE, TOAST & HASH-REITITYS
+    // =========================================================================
+    function initTheme() {
+      const saved = localStorage.getItem('atlas_theme') || 'pergamentti';
+      applyTheme(saved);
+    }
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem('atlas_theme', t);
+      const isNight = t === 'yotaivas';
+      document.getElementById('theme-icon').textContent = isNight ? '☀️' : '🌙';
+      document.getElementById('theme-label').textContent = isNight ? 'Pergamentti' : 'Yötaivas';
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme');
+      applyTheme(cur === 'yotaivas' ? 'pergamentti' : 'yotaivas');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastT);
+      window._toastT = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function navigateTab(tab, updateHash = true) {
+      const valid = ['puut', 'kartta', 'aikajana', 'vertailu', 'teemat', 'julisteet'];
+      if (!valid.includes(tab)) tab = 'puut';
+      valid.forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('active', v === tab);
+        document.getElementById(`tab-${v}`).classList.toggle('active', v === tab);
+      });
+      if (updateHash) location.hash = `#${tab}`;
+      if (tab === 'kartta') renderMap();
+      if (tab === 'aikajana') renderTimeline();
+      if (tab === 'vertailu') { renderComparison(); renderStats(); }
+      if (tab === 'julisteet') renderPosterGallery();
+    }
+
+    function handleHashRoute() {
+      const h = (location.hash || '#puut').replace(/^#/, '');
+      if (h.startsWith('uskonto/')) {
+        const id = h.split('/')[1];
+        if (R_MAP[id]) {
+          navigateTab('puut', false);
+          openDetail(id, false);
+          return;
+        }
+      }
+      navigateTab(h, false);
+    }
+    window.addEventListener('hashchange', handleHashRoute);
+
+    // =========================================================================
+    // 3. GLOBAALI PIKAHAKU
+    // =========================================================================
+    function onGlobalSearch(val) {
+      const dd = document.getElementById('search-dropdown');
+      const q = val.trim().toLowerCase();
+      if (!q) { dd.classList.remove('open'); return; }
+
+      const hits = RELIGIONS.filter(r =>
+        r.name.toLowerCase().includes(q) ||
+        r.region.toLowerCase().includes(q) ||
+        r.deitiesOrConcepts.toLowerCase().includes(q) ||
+        r.sacredTexts.toLowerCase().includes(q) ||
+        r.summary.toLowerCase().includes(q) ||
+        r.afterlife.toLowerCase().includes(q) ||
+        r.keyFacts.some(f => f.toLowerCase().includes(q))
+      ).slice(0, 8);
+
+      if (!hits.length) {
+        dd.innerHTML = `<div style="padding:10px 12px;font-size:0.78rem;color:var(--ink-muted);">Ei hakutuloksia haulle "${val}"</div>`;
+      } else {
+        dd.innerHTML = hits.map(r => `
+          <button class="search-item" onclick="selectSearchHit('${r.id}')">
+            <span class="search-item-title">
+              <span>${r.icon} ${r.name}</span>
+              <span class="tabular" style="font-size:0.7rem;color:var(--ink-muted);">${fmtRange(r.startYear, r.endYear)}</span>
+            </span>
+            <span class="search-item-sub">${TREE_NAMES[r.tree]} • ${r.region}</span>
+          </button>
+        `).join('');
+      }
+      dd.classList.add('open');
+    }
+
+    function selectSearchHit(id) {
+      document.getElementById('search-dropdown').classList.remove('open');
+      document.getElementById('global-search').value = '';
+      navigateTab('puut', false);
+      openDetail(id, true);
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.search-wrap')) {
+        document.getElementById('search-dropdown').classList.remove('open');
+      }
+    });
+
+    // =========================================================================
+    // 4. VIEW 1: SUKUPUUT (SVG + PAN/ZOOM + LINEAGE HOVER)
+    // =========================================================================
+    const treeState = {
+      status: 'all',
+      focus: 'all',
+      showInfluences: false,
+      scale: 1, tx: 0, ty: 0
+    };
+
+    function fmtYear(y) {
+      if (y < 0) return `${Math.abs(y)} eaa.`;
+      if (y === 0) return 'n. 0';
+      return `${y} jaa.`;
+    }
+
+    function fmtRange(s, e) {
+      const st = s <= -10000 ? `n. ${Math.abs(s).toLocaleString('fi-FI')} eaa.` : fmtYear(s);
+      return e >= 2026 ? `${st} →` : `${st} – ${fmtYear(e)}`;
+    }
+
+    function getLineageSet(id) {
+      const set = new Set([id]);
+      // Ancestors
+      const qUp = [id];
+      while (qUp.length) {
+        const cur = R_MAP[qUp.shift()];
+        if (!cur) continue;
+        cur.parents.forEach(p => { if (!set.has(p)) { set.add(p); qUp.push(p); } });
+      }
+      // Descendants
+      const qDown = [id];
+      while (qDown.length) {
+        const curId = qDown.shift();
+        RELIGIONS.forEach(r => {
+          if (r.parents.includes(curId) && !set.has(r.id)) {
+            set.add(r.id);
+            qDown.push(r.id);
+          }
+        });
+      }
+      // Indirect influences
+      ALL_INFLUENCES.forEach(inf => {
+        if (inf.from === id) set.add(inf.to);
+        if (inf.to === id) set.add(inf.from);
+      });
+      return set;
+    }
+
+    function renderTree() {
+      const svg = document.getElementById('tree-svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      svg.innerHTML = '';
+
+      const gMain = document.createElementNS(ns, 'g');
+      gMain.id = 'tree-transform-g';
+      gMain.setAttribute('transform', `translate(${treeState.tx},${treeState.ty}) scale(${treeState.scale})`);
+      svg.appendChild(gMain);
+
+      // Era horizontal guides
+      const eras = [
+        { y: 95, lbl: '1500 – nykyaika' },
+        { y: 245, lbl: '500 – 1500 jaa.' },
+        { y: 445, lbl: 'n. 0 (Ajanlaskun alku)' },
+        { y: 620, lbl: '1500 – 500 eaa.' },
+        { y: 785, lbl: '3500 – 2000 eaa.' },
+        { y: 955, lbl: 'Esihistoria (30 000+ eaa.)' }
+      ];
+      eras.forEach(e => {
+        const l = document.createElementNS(ns, 'line');
+        l.setAttribute('x1', 15); l.setAttribute('y1', e.y);
+        l.setAttribute('x2', 2165); l.setAttribute('y2', e.y);
+        l.setAttribute('stroke', 'var(--border-gold)');
+        l.setAttribute('stroke-opacity', '0.32');
+        l.setAttribute('stroke-dasharray', '5 7');
+        gMain.appendChild(l);
+
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', 20); t.setAttribute('y', e.y - 6);
+        t.setAttribute('font-size', '11'); t.setAttribute('font-weight', '600');
+        t.setAttribute('fill', 'var(--ink-muted)');
+        t.textContent = e.lbl;
+        gMain.appendChild(t);
+      });
+
+      // 5 Tree Column Titles
+      const headers = [
+        { x: 175, t: '1. AFRIKAN PUU', c: 'var(--c-africa)' },
+        { x: 940, t: '2. VANHAN MAAILMAN PUU', c: 'var(--ink-primary)' },
+        { x: 1640, t: '3. MESOAMERIKKA', c: 'var(--c-mesoamerica)' },
+        { x: 1845, t: '4. ANDIT', c: 'var(--c-andes)' },
+        { x: 2045, t: '5. OSEANIA & P-AMERIKKA', c: 'var(--c-oceania)' }
+      ];
+      headers.forEach(h => {
+        const t = document.createElementNS(ns, 'text');
+        t.setAttribute('x', h.x); t.setAttribute('y', 36);
+        t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('font-family', 'Cinzel, Georgia, serif');
+        t.setAttribute('font-size', '14'); t.setAttribute('font-weight', '700');
+        t.setAttribute('fill', h.c);
+        t.textContent = h.t;
+        gMain.appendChild(t);
+      });
+
+      // Status & Focus matching
+      const matched = new Set();
+      RELIGIONS.forEach(r => {
+        const okS = treeState.status === 'all' || r.status === treeState.status;
+        const okF = treeState.focus === 'all' || r.tree === 'root' || r.tree === treeState.focus;
+        if (okS && okF) matched.add(r.id);
+      });
+
+      // Edges
+      const gEdges = document.createElementNS(ns, 'g');
+      gMain.appendChild(gEdges);
+      RELIGIONS.forEach(child => {
+        child.parents.forEach(pid => {
+          const parent = R_MAP[pid];
+          if (!parent) return;
+          const p = document.createElementNS(ns, 'path');
+          const midY = (parent.y + child.y) / 2;
+          p.setAttribute('d', `M ${parent.x} ${parent.y - 18} C ${parent.x} ${midY}, ${child.x} ${midY}, ${child.x} ${child.y + 19}`);
+          p.setAttribute('fill', 'none');
+          p.setAttribute('stroke', CAT_VAR[child.group]);
+          p.setAttribute('stroke-width', child.status === 'sammunut' ? '1.9' : '2.6');
+          p.setAttribute('stroke-opacity', '0.5');
+          if (child.status === 'sammunut') p.setAttribute('stroke-dasharray', '5 3');
+          p.classList.add('tree-edge');
+          p.dataset.parent = pid;
+          p.dataset.child = child.id;
+          if (!matched.has(child.id) && !matched.has(pid)) p.classList.add('dimmed');
+          gEdges.appendChild(p);
+        });
+      });
+
+      // Indirect Cultural Influence Arcs
+      if (treeState.showInfluences) {
+        const gInf = document.createElementNS(ns, 'g');
+        gMain.appendChild(gInf);
+        ALL_INFLUENCES.forEach(inf => {
+          const a = R_MAP[inf.from], b = R_MAP[inf.to];
+          if (!a || !b) return;
+          const cx = (a.x + b.x) / 2;
+          const cy = Math.min(a.y, b.y) - 65;
+          const p = document.createElementNS(ns, 'path');
+          p.setAttribute('d', `M ${a.x} ${a.y} Q ${cx} ${cy} ${b.x} ${b.y}`);
+          p.setAttribute('fill', 'none');
+          p.setAttribute('stroke', 'var(--accent-gold-bright)');
+          p.setAttribute('stroke-width', '2.3');
+          p.classList.add('influence-arc');
+          p.dataset.from = inf.from;
+          p.dataset.to = inf.to;
+          const title = document.createElementNS(ns, 'title');
+          title.textContent = `Vaikutus: ${a.short} → ${b.short} (${inf.desc})`;
+          p.appendChild(title);
+          gInf.appendChild(p);
+        });
+      }
+
+      // Nodes
+      const gNodes = document.createElementNS(ns, 'g');
+      gMain.appendChild(gNodes);
+      RELIGIONS.forEach(r => {
+        const g = document.createElementNS(ns, 'g');
+        g.classList.add('tree-node');
+        g.dataset.id = r.id;
+        if (!matched.has(r.id)) g.classList.add('dimmed');
+
+        const w = r.w || 140, h = 40;
+        const c = CAT_VAR[r.group];
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.classList.add('node-box');
+        rect.setAttribute('x', r.x - w / 2);
+        rect.setAttribute('y', r.y - h / 2);
+        rect.setAttribute('width', w);
+        rect.setAttribute('height', h);
+        rect.setAttribute('rx', '10');
+        rect.setAttribute('fill', r.tree === 'root' ? 'var(--c-root)' : 'var(--bg-surface)');
+        rect.setAttribute('stroke', c);
+        rect.setAttribute('stroke-width', r.status === 'sammunut' ? '1.8' : '2.2');
+        if (r.status === 'sammunut') rect.setAttribute('stroke-dasharray', '4 2');
+        g.appendChild(rect);
+
+        if (r.tree !== 'root') {
+          const bar = document.createElementNS(ns, 'rect');
+          bar.setAttribute('x', r.x - w / 2);
+          bar.setAttribute('y', r.y - h / 2);
+          bar.setAttribute('width', '6');
+          bar.setAttribute('height', h);
+          bar.setAttribute('rx', '3');
+          bar.setAttribute('fill', c);
+          g.appendChild(bar);
+        }
+
+        const t1 = document.createElementNS(ns, 'text');
+        t1.setAttribute('x', r.tree === 'root' ? r.x : r.x + 3);
+        t1.setAttribute('y', r.y - 2);
+        t1.setAttribute('text-anchor', 'middle');
+        t1.setAttribute('font-size', r.tree === 'root' ? '13' : '11');
+        t1.setAttribute('font-weight', '600');
+        t1.setAttribute('fill', r.tree === 'root' ? '#fcf8ef' : 'var(--ink-primary)');
+        t1.textContent = `${r.icon} ${r.short}`;
+        g.appendChild(t1);
+
+        const t2 = document.createElementNS(ns, 'text');
+        t2.setAttribute('x', r.tree === 'root' ? r.x : r.x + 3);
+        t2.setAttribute('y', r.y + 12);
+        t2.setAttribute('text-anchor', 'middle');
+        t2.setAttribute('font-size', '9.2');
+        t2.setAttribute('fill', r.tree === 'root' ? '#e3d7c3' : 'var(--ink-muted)');
+        t2.textContent = (r.status === 'sammunut' ? '✕ ' : '') + fmtRange(r.startYear, r.endYear);
+        g.appendChild(t2);
+
+        g.addEventListener('click', e => { e.stopPropagation(); openDetail(r.id, true); });
+
+        // Hover Lineage Highlighting
+        g.addEventListener('mouseenter', () => {
+          const lineage = getLineageSet(r.id);
+          document.querySelectorAll('.tree-node').forEach(el => {
+            if (!lineage.has(el.dataset.id)) el.classList.add('dimmed');
+            else el.classList.remove('dimmed');
+          });
+          document.querySelectorAll('.tree-edge').forEach(el => {
+            if (lineage.has(el.dataset.parent) && lineage.has(el.dataset.child)) {
+              el.classList.add('edge-highlight');
+              el.classList.remove('dimmed');
+            } else {
+              el.classList.add('dimmed');
+            }
+          });
+          document.querySelectorAll('.influence-arc').forEach(el => {
+            if (el.dataset.from === r.id || el.dataset.to === r.id) el.classList.remove('dimmed');
+            else el.classList.add('dimmed');
+          });
+        });
+
+        g.addEventListener('mouseleave', () => {
+          document.querySelectorAll('.tree-node').forEach(el => {
+            el.classList.toggle('dimmed', !matched.has(el.dataset.id));
+          });
+          document.querySelectorAll('.tree-edge').forEach(el => {
+            el.classList.remove('edge-highlight');
+            el.classList.toggle('dimmed', !matched.has(el.dataset.child) && !matched.has(el.dataset.parent));
+          });
+          document.querySelectorAll('.influence-arc').forEach(el => el.classList.remove('dimmed'));
+        });
+
+        gNodes.appendChild(g);
+      });
+    }
+
+    function setTreeStatus(s) {
+      treeState.status = s;
+      ['all', 'elävä', 'sammunut'].forEach(k => document.getElementById(`sf-${k}`).classList.toggle('active', k === s));
+      renderTree();
+    }
+
+    function focusTree(f) {
+      treeState.focus = f;
+      ['all', 'africa', 'oldworld', 'mesoamerica', 'andes', 'oceania'].forEach(k => {
+        document.getElementById(`focus-${k}`).classList.toggle('active', k === f);
+      });
+      renderTree();
+    }
+
+    function toggleInfluences(v) { treeState.showInfluences = v; renderTree(); }
+    function zoomTree(f) {
+      treeState.scale = Math.max(0.6, Math.min(2.6, treeState.scale * f));
+      const g = document.getElementById('tree-transform-g');
+      if (g) g.setAttribute('transform', `translate(${treeState.tx},${treeState.ty}) scale(${treeState.scale})`);
+    }
+    function resetTreeZoom() { treeState.scale = 1; treeState.tx = 0; treeState.ty = 0; zoomTree(1); }
+
+    (function initPanZoom() {
+      const vp = document.getElementById('tree-viewport');
+      let drag = false, sx = 0, sy = 0;
+      vp.addEventListener('mousedown', e => { if (e.target.closest('.tree-node')) return; drag = true; sx = e.clientX - treeState.tx; sy = e.clientY - treeState.ty; });
+      window.addEventListener('mousemove', e => { if (!drag) return; treeState.tx = e.clientX - sx; treeState.ty = e.clientY - sy; zoomTree(1); });
+      window.addEventListener('mouseup', () => drag = false);
+      vp.addEventListener('wheel', e => { e.preventDefault(); zoomTree(e.deltaY < 0 ? 1.1 : 0.91); }, { passive: false });
+      vp.addEventListener('touchstart', e => { if (e.touches.length === 1 && !e.target.closest('.tree-node')) { drag = true; sx = e.touches[0].clientX - treeState.tx; sy = e.touches[0].clientY - treeState.ty; } }, { passive: true });
+      vp.addEventListener('touchmove', e => { if (drag && e.touches.length === 1) { treeState.tx = e.touches[0].clientX - sx; treeState.ty = e.touches[0].clientY - sy; zoomTree(1); } }, { passive: true });
+      vp.addEventListener('touchend', () => drag = false);
+    })();
+
+    // =========================================================================
+    // 5. VIEW 2: HISTORIALLINEN MAAILMANKARTTA
+    // =========================================================================
+    const MAP_ISOLATED = [
+      { name: 'Mesoamerikka (eristynyt)', cx: 185, cy: 230, rx: 28, ry: 18, cat: 'mesoamerica', year: -1500 },
+      { name: 'Andit (eristynyt)', cx: 226, cy: 345, rx: 18, ry: 44, cat: 'andes', year: -900 },
+      { name: 'Australia (Uniaika)', cx: 850, cy: 392, rx: 46, ry: 32, cat: 'oceania', year: -3500 }
+    ];
+
+    const MAP_ORIGINS = [
+      { name: 'Egypti & Mesopotamia', x: 562, y: 205, year: -3500, cat: 'extinct', mech: 'Jokilaaksokulttuurit', info: 'Muinais-Egypti ja Sumeri — ensimmäiset kirjalliset korkeakulttuuriuskonnot.' },
+      { name: 'Stonehenge', x: 452, y: 118, year: -3100, cat: 'extinct', mech: 'Megaliittiverkosto', info: 'Länsi-Euroopan neoliittinen aurinko- ja vainajakultti (3100–1600 eaa.).' },
+      { name: 'San-perinteet', x: 522, y: 365, year: -3500, cat: 'africa', mech: 'Alkuperäisperinne', info: 'Eteläisen Afrikan ikivanha šamanistinen perinne.' },
+      { name: 'Intia', x: 705, y: 230, year: -1500, cat: 'dharmic', mech: 'Syntyalue', info: 'Veda-uskonnon, hindulaisuuden, jainalaisuuden, buddhalaisuuden ja sikhiläisyyden kehto.' },
+      { name: 'Kiina', x: 805, y: 185, year: -1500, cat: 'eastasia', mech: 'Syntyalue', info: 'Muinaiskiinalaisen uskonnon, taolaisuuden ja konfusiolaisuuden syntyalue.' },
+      { name: 'Mesoamerikka', x: 185, y: 230, year: -1500, cat: 'mesoamerica', mech: 'Itsenäinen kehitys', info: 'Olmeekit, mayat, Teotihuacán ja atsteekit.' },
+      { name: 'Lähi-itä', x: 585, y: 192, year: -1000, cat: 'abrahamic', mech: 'Syntyalue', info: 'Juutalaisuuden, kristinuskon ja islamin syntyalue.' },
+      { name: 'Andit', x: 226, y: 345, year: -900, cat: 'andes', mech: 'Itsenäinen kehitys', info: 'Chavín, Moche ja Inkat (Inti & Pachamama).' }
+    ];
+
+    const MAP_ROUTES = [
+      { name: 'Bantu-laajeneminen Afrikassa', year: -1000, cat: 'africa', mech: 'Muuttoliike', d: 'M 472 248 Q 518 298 530 375', desc: 'Bantu-kansojen muuttoliike levitti esivanhempien kunnioitukseen perustuvat perinteet Keski-, Itä- ja Etelä-Afrikkaan.' },
+      { name: 'Polynesian merenkulkijat', year: -1000, cat: 'oceania', mech: 'Merenkulku', d: 'M 845 315 Q 920 320 950 432', desc: 'Polynesialaiset veivät Mana & Tapu -perinteen Tyynenmeren saarille aina Uuteen-Seelantiin ja Havaijille.' },
+      { name: 'Buddhalaisuus Kaakkois-Aasiaan', year: -200, cat: 'dharmic', mech: 'Kauppareitit & lähetys', d: 'M 705 235 Q 742 275 776 266', desc: 'Theravada-buddhalaisuus levisi Sri Lankaan ja Kaakkois-Aasiaan.' },
+      { name: 'Konfusiolaisuus & Taolaisuus itään', year: -100, cat: 'eastasia', mech: 'Kulttuurivaikutus', d: 'M 815 185 Q 855 170 872 178', desc: 'Kiinalainen etiikka ja filosofia levisivät Koreaan, Japaniin ja Vietnamiin.' },
+      { name: 'Kristinusko Eurooppaan', year: 100, cat: 'abrahamic', mech: 'Valtakunta (Rooma)', d: 'M 575 190 Q 525 145 485 112', desc: 'Levisi Rooman tieverkostoa pitkin Välimerelle ja keskiajalla Pohjois-Eurooppaan.' },
+      { name: 'Buddhalaisuus Silkkitietä Kiinaan & Japaniin', year: 150, cat: 'dharmic', mech: 'Kauppareitit (Silkkitie)', d: 'M 700 215 Q 735 145 865 172', desc: 'Mahayana-buddhalaisuus kulki kauppakaravaanien mukana Keski-Aasian läpi Itä-Aasiaan.' },
+      { name: 'Islam Pohjois-Afrikkaan & Espanjaan', year: 650, cat: 'abrahamic', mech: 'Valtakunnat & kauppa', d: 'M 585 205 Q 505 185 450 162', desc: 'Nopea leviäminen Arabian niemimaalta Pohjois-Afrikan halki Iberian niemimaalle.' },
+      { name: 'Islam Keski-Aasiaan & Intiaan', year: 750, cat: 'abrahamic', mech: 'Kauppa & valtakunnat', d: 'M 600 195 Q 655 160 700 210', desc: 'Levisi Persiaan, Silkkitien kaupunkeihin ja Pohjois-Intiaan.' },
+      { name: 'Islam meriteitse Indonesiaan', year: 1250, cat: 'abrahamic', mech: 'Merikauppa', d: 'M 630 235 Q 720 315 800 315', desc: 'Rauhanomainen merikauppa toi islamin Kaakkois-Aasian saaristoon.' },
+      { name: 'Kristinusko Amerikkaan', year: 1500, cat: 'abrahamic', mech: 'Kolonialismi', d: 'M 455 145 Q 320 140 215 195', desc: 'Eurooppalaiset löytöretket toivat kristinuskon Amerikkoihin; atsteekkien ja inkojen valtionuskonnot katkesivat.' },
+      { name: 'Afroamerikkalaiset perinteet Atlantin yli', year: 1550, cat: 'africa', mech: 'Atlantin orjakauppa', d: 'M 450 250 Q 345 275 265 295', desc: 'Siirsi joruba- ja akan-perinteet Karibialle ja Brasiliaan (Vodou, Santería, Candomblé).' }
+    ];
+
+    let mapYear = 2026, mapTimer = null, mapSpeed = 1;
+
+    function setMapYear(y) {
+      mapYear = y;
+      document.getElementById('map-slider').value = y;
+      renderMap();
+    }
+
+    function toggleMapSpeed() {
+      mapSpeed = mapSpeed === 1 ? 2 : 1;
+      document.getElementById('map-speed-btn').textContent = `Nopeus: ${mapSpeed}×`;
+      if (mapTimer) { toggleMapPlay(); toggleMapPlay(); }
+    }
+
+    function toggleMapPlay() {
+      const icon = document.getElementById('map-play-icon');
+      const txt = document.getElementById('map-play-text');
+      if (mapTimer) {
+        clearInterval(mapTimer); mapTimer = null;
+        icon.textContent = '▶'; txt.textContent = 'Toista';
+      } else {
+        if (mapYear >= 2000) mapYear = -3500;
+        icon.textContent = '⏸'; txt.textContent = 'Tauko';
+        mapTimer = setInterval(() => {
+          mapYear += (mapYear < 0 ? 250 : 125);
+          if (mapYear >= 2026) { mapYear = 2026; toggleMapPlay(); }
+          document.getElementById('map-slider').value = mapYear;
+          renderMap();
+        }, mapSpeed === 1 ? 650 : 320);
+      }
+    }
+
+    function renderMap() {
+      document.getElementById('map-year-badge').textContent = fmtYear(mapYear);
+      let title = 'Pronssikausi', desc = 'Mesopotamia, Muinais-Egypti ja Stonehenge kukoistavat. Australia ja Afrikan San-perinteet elävät jo kymmeniätuhansia vuosia.';
+      if (mapYear >= -600) { title = 'Aksiaaliaika'; desc = 'Buddhalaisuus, jainalaisuus, hindulaisuus, taolaisuus, konfusiolaisuus ja juutalaisuus muotoutuvat. Olmeekit ja mayat kukoistavat eristyksissä.'; }
+      if (mapYear >= 1) { title = 'Antiikki & Silkkitie'; desc = 'Kristinusko leviää Roomassa; buddhalaisuus kulkee Silkkitietä Kiinaan ja Japaniin.'; }
+      if (mapYear >= 600) { title = 'Silkkitie & Islamin nousu'; desc = 'Islam leviää Lähi-idästä Pohjois-Afrikkaan, Espanjaan, Keski-Aasiaan ja myöhemmin Indonesiaan.'; }
+      if (mapYear >= 1500) { title = 'Löytöretket & Synkretismi'; desc = 'Kristinusko leviää Amerikkoihin, atsteekkien ja inkojen valtionuskonnot katkeavat, ja afroamerikkalaiset perinteet syntyvät.'; }
+      if (mapYear >= 1850) { title = 'Nykyaika'; desc = 'Kaikki suuret maailmanuskonnot ja alkuperäisperinteet ovat globaalissa vuorovaikutuksessa.'; }
+
+      document.getElementById('map-era-title').textContent = `${title} (${fmtYear(mapYear)})`;
+      document.getElementById('map-era-desc').textContent = desc;
+
+      const ns = 'http://www.w3.org/2000/svg';
+      const isoL = document.getElementById('map-isolated-layer');
+      const oL = document.getElementById('map-origins-layer');
+      const rL = document.getElementById('map-routes-layer');
+      isoL.innerHTML = ''; oL.innerHTML = ''; rL.innerHTML = '';
+
+      MAP_ISOLATED.filter(z => z.year <= mapYear).forEach(z => {
+        const el = document.createElementNS(ns, 'ellipse');
+        el.setAttribute('cx', z.cx); el.setAttribute('cy', z.cy);
+        el.setAttribute('rx', z.rx); el.setAttribute('ry', z.ry);
+        el.setAttribute('fill', CAT_VAR[z.cat]); el.setAttribute('fill-opacity', '0.18');
+        el.setAttribute('stroke', CAT_VAR[z.cat]); el.setAttribute('stroke-dasharray', '4 3');
+        isoL.appendChild(el);
+      });
+
+      MAP_ORIGINS.filter(o => o.year <= mapYear).forEach(o => {
+        const g = document.createElementNS(ns, 'g');
+        g.style.cursor = 'pointer';
+        const c = CAT_VAR[o.cat];
+
+        const halo = document.createElementNS(ns, 'circle');
+        halo.setAttribute('cx', o.x); halo.setAttribute('cy', o.y); halo.setAttribute('r', '15');
+        halo.setAttribute('fill', c); halo.classList.add('origin-pulse');
+        g.appendChild(halo);
+
+        const dot = document.createElementNS(ns, 'circle');
+        dot.setAttribute('cx', o.x); dot.setAttribute('cy', o.y); dot.setAttribute('r', '5.5');
+        dot.setAttribute('fill', c); dot.setAttribute('stroke', 'var(--bg-surface)'); dot.setAttribute('stroke-width', '1.8');
+        g.appendChild(dot);
+
+        const lbl = document.createElementNS(ns, 'text');
+        lbl.setAttribute('x', o.x); lbl.setAttribute('y', o.y - 10);
+        lbl.setAttribute('text-anchor', 'middle'); lbl.setAttribute('font-size', '9.5'); lbl.setAttribute('font-weight', '700');
+        lbl.setAttribute('fill', 'var(--ink-primary)');
+        lbl.textContent = o.name;
+        g.appendChild(lbl);
+
+        g.addEventListener('click', () => showMapDetail(o.name, `${o.mech} (${fmtYear(o.year)})`, o.info, c));
+        oL.appendChild(g);
+      });
+
+      const activeRoutes = MAP_ROUTES.filter(r => r.year <= mapYear);
+      const listEl = document.getElementById('map-route-list');
+      listEl.innerHTML = '';
+
+      activeRoutes.forEach(r => {
+        const c = CAT_VAR[r.cat];
+        const g = document.createElementNS(ns, 'g');
+        g.style.cursor = 'pointer';
+
+        const hit = document.createElementNS(ns, 'path');
+        hit.setAttribute('d', r.d); hit.setAttribute('fill', 'none'); hit.setAttribute('stroke', 'transparent'); hit.setAttribute('stroke-width', '14');
+        g.appendChild(hit);
+
+        const p = document.createElementNS(ns, 'path');
+        p.setAttribute('d', r.d); p.setAttribute('fill', 'none'); p.setAttribute('stroke', c);
+        p.setAttribute('stroke-width', '2.8'); p.setAttribute('marker-end', `url(#arr-${r.cat})`);
+        p.classList.add('route-animated');
+        g.appendChild(p);
+
+        g.addEventListener('click', () => showMapDetail(r.name, `${r.mech} • alkaen ${fmtYear(r.year)}`, r.desc, c));
+        rL.appendChild(g);
+
+        const btn = document.createElement('button');
+        btn.className = 'route-item-btn';
+        btn.innerHTML = `<span style="display:flex;align-items:center;gap:6px;"><span class="dot" style="background:${c}"></span>${r.name}</span><span class="tabular" style="font-size:0.68rem;color:var(--ink-muted);">${fmtYear(r.year)}</span>`;
+        btn.onclick = () => showMapDetail(r.name, `${r.mech} • alkaen ${fmtYear(r.year)}`, r.desc, c);
+        listEl.appendChild(btn);
+      });
+
+      if (!activeRoutes.length) {
+        listEl.innerHTML = '<p style="font-size:0.78rem;color:var(--ink-muted);font-style:italic;">Tällä aikakaudella perinteet keskittyvät vielä varhaisille syntyalueilleen.</p>';
+      }
+    }
+
+    function showMapDetail(title, sub, desc, color) {
+      document.getElementById('map-detail-box').innerHTML = `
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px;">
+          <span class="dot" style="background:${color}"></span>
+          <strong style="font-size:0.84rem;">${title}</strong>
+        </div>
+        <div style="font-size:0.72rem;color:var(--ink-muted);font-weight:600;margin-bottom:5px;">${sub}</div>
+        <p style="font-size:0.82rem;color:var(--ink-primary);">${desc}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 6. VIEW 3: AIKAJANA & AIKALEIKKURI ("MAAILMA VUONNA X")
+    // =========================================================================
+    let slicerYear = -500;
+
+    function updateTimelineSlicer(y) {
+      slicerYear = y;
+      document.getElementById('slicer-slider').value = y;
+      renderTimeline();
+    }
+
+    function renderTimeline() {
+      const tf = document.getElementById('tl-tree-filter').value;
+      const container = document.getElementById('timeline-container');
+      const minY = -3600, maxY = 2026, span = maxY - minY;
+      const ticks = [-3500, -2500, -1500, -500, 0, 500, 1000, 1500, 2000];
+
+      document.getElementById('slicer-year-display').textContent = fmtYear(slicerYear);
+      document.getElementById('snapshot-title').textContent = `Maailma vuonna ${fmtYear(slicerYear)}`;
+
+      const groups = ['africa', 'oldworld', 'mesoamerica', 'andes', 'oceania'].filter(g => tf === 'all' || tf === g);
+      const aliveAtSlice = [];
+      const slicerPct = ((Math.max(minY, Math.min(maxY, slicerYear)) - minY) / span) * 100;
+
+      let html = `
+        <div style="display:flex;padding-bottom:8px;border-bottom:1px solid var(--border-soft);position:relative;">
+          <div style="width:215px;flex-shrink:0;font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--ink-muted);">Uskonto / Perinne</div>
+          <div style="flex:1;position:relative;height:20px;">
+            ${ticks.map(t => `<span class="tabular" style="position:absolute;left:${((t - minY) / span) * 100}%;transform:translateX(-50%);font-size:0.67rem;font-weight:600;color:var(--ink-muted);">${fmtYear(t)}</span>`).join('')}
+          </div>
+        </div>
+        <div style="position:relative;">
+          <div class="slicer-line" style="left:calc(215px + (100% - 215px) * ${slicerPct / 100});"></div>
+      `;
+
+      groups.forEach(gKey => {
+        const items = RELIGIONS.filter(r => r.tree === gKey).sort((a, b) => a.startYear - b.startYear);
+        html += `<div class="tl-group-header">${TREE_NAMES[gKey]}</div>`;
+        items.forEach(r => {
+          const isAlive = r.startYear <= slicerYear && r.endYear >= slicerYear;
+          if (isAlive) aliveAtSlice.push(r);
+          const cs = Math.max(minY, r.startYear);
+          const ce = Math.min(maxY, r.endYear);
+          const left = ((cs - minY) / span) * 100;
+          const width = Math.max(1.8, ((ce - cs) / span) * 100);
+          const c = CAT_VAR[r.group];
+
+          html += `
+            <div class="tl-row ${isAlive ? 'active-at-slice' : ''}" onclick="openDetail('${r.id}', true)">
+              <div class="tl-label">
+                <div style="font-size:0.76rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r.icon} ${r.short}</div>
+                <div class="tabular" style="font-size:0.65rem;color:var(--ink-muted);">${fmtRange(r.startYear, r.endYear)}</div>
+              </div>
+              <div class="tl-track">
+                <div class="tl-bar" style="left:${left}%;width:${width}%;background:${c};opacity:${r.status === 'sammunut' ? 0.8 : 1};">
+                  ${r.startYear < minY ? '← ' : ''}${r.status === 'sammunut' ? '✕ ' : ''}${r.short}
+                </div>
+              </div>
+            </div>
+          `;
+        });
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+
+      document.getElementById('snapshot-count').textContent = aliveAtSlice.length;
+      document.getElementById('snapshot-list').innerHTML = aliveAtSlice.map(r => `
+        <button class="snapshot-chip" onclick="openDetail('${r.id}', true)">
+          <span style="display:flex;align-items:center;gap:6px;min-width:0;">
+            <span class="dot" style="background:${CAT_VAR[r.group]}"></span>
+            <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;">${r.icon} ${r.short}</span>
+          </span>
+          <span class="tabular" style="font-size:0.68rem;color:var(--ink-muted);flex-shrink:0;">${fmtRange(r.startYear, r.endYear)}</span>
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. VIEW 4: VERTAILU & TILASTOKAAVIOT
+    // =========================================================================
+    function initCompareSelects() {
+      const sa = document.getElementById('cmp-select-a');
+      const sb = document.getElementById('cmp-select-b');
+      const opts = RELIGIONS.filter(r => r.tree !== 'root')
+        .map(r => `<option value="${r.id}">${r.icon} ${r.name} (${fmtRange(r.startYear, r.endYear)})</option>`).join('');
+      sa.innerHTML = opts;
+      sb.innerHTML = opts;
+      sa.value = 'egypt';
+      sb.value = 'mesopotamia';
+    }
+
+    function setComparePair(a, b) {
+      document.getElementById('cmp-select-a').value = a;
+      document.getElementById('cmp-select-b').value = b;
+      renderComparison();
+    }
+
+    function compareFromDrawer(id) {
+      closeDetail();
+      document.getElementById('cmp-select-a').value = id;
+      navigateTab('vertailu');
+    }
+
+    function renderComparison() {
+      const a = R_MAP[document.getElementById('cmp-select-a').value];
+      const b = R_MAP[document.getElementById('cmp-select-b').value];
+      if (!a || !b) return;
+
+      const ovStart = Math.max(a.startYear, b.startYear);
+      const ovEnd = Math.min(a.endYear, b.endYear);
+      const hasOverlap = ovStart <= ovEnd;
+      const ovYears = hasOverlap ? (ovEnd - ovStart) : 0;
+
+      const minT = -3600, maxT = 2026, span = maxT - minT;
+      const barPos = r => {
+        const s = Math.max(minT, r.startYear), e = Math.min(maxT, r.endYear);
+        return { l: ((s - minT) / span) * 100, w: Math.max(2, ((e - s) / span) * 100) };
+      };
+      const pa = barPos(a), pb = barPos(b);
+
+      document.getElementById('compare-overlap').innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:0.86rem;">⏳ Aikajana-päällekkäisyys</strong>
+          <span class="badge tabular" style="background:${hasOverlap ? 'var(--c-abrahamic)' : 'var(--c-extinct)'};color:#fff;">
+            ${hasOverlap ? `Elivät rinnakkain n. ${ovYears.toLocaleString('fi-FI')} vuotta (${fmtYear(ovStart)} – ${fmtYear(ovEnd)})` : 'Eivät eläneet samanaikaisesti'}
+          </span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="position:relative;height:20px;background:var(--bg-page);border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;">
+            <div style="position:absolute;top:2px;bottom:2px;left:${pa.l}%;width:${pa.w}%;background:${CAT_VAR[a.group]};border-radius:4px;color:#fff;font-size:0.68rem;font-weight:600;padding:0 6px;display:flex;align-items:center;white-space:nowrap;">${a.icon} ${a.short}</div>
+          </div>
+          <div style="position:relative;height:20px;background:var(--bg-page);border:1px solid var(--border-soft);border-radius:6px;overflow:hidden;">
+            <div style="position:absolute;top:2px;bottom:2px;left:${pb.l}%;width:${pb.w}%;background:${CAT_VAR[b.group]};border-radius:4px;color:#fff;font-size:0.68rem;font-weight:600;padding:0 6px;display:flex;align-items:center;white-space:nowrap;">${b.icon} ${b.short}</div>
+          </div>
+        </div>
+      `;
+
+      const cardHTML = r => `
+        <div class="atlas-card cmp-card" style="border-top:4px solid ${CAT_VAR[r.group]};">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:12px;">
+            <div>
+              <h3 style="font-size:1.05rem;color:${CAT_VAR[r.group]};">${r.icon} ${r.name}</h3>
+              <div class="tabular" style="font-size:0.75rem;color:var(--ink-muted);">${TREE_NAMES[r.tree]} • ${fmtRange(r.startYear, r.endYear)}</div>
+            </div>
+            <span class="badge" style="background:var(--bg-surface-2);border:1px solid var(--border-soft);color:var(--ink-secondary);">${r.status === 'sammunut' ? 'Sammunut' : 'Elävä'}</span>
+          </div>
+          <div class="cmp-field"><h4>Alue &amp; laajuus</h4><p>${r.region} (${r.approxAdherents})</p></div>
+          <div class="cmp-field"><h4>Historiallinen kuvaus</h4><p>${r.summary}</p></div>
+          <div class="cmp-field"><h4>Jumalakäsitys &amp; käsitteet</h4><p>${r.deitiesOrConcepts}</p></div>
+          <div class="cmp-field"><h4>Pyhät tekstit &amp; perinne</h4><p>${r.sacredTexts}</p></div>
+          <div class="cmp-field"><h4>Tuonpuoleinen</h4><p>${r.afterlife}</p></div>
+          <div class="cmp-field"><h4>Rituaalit</h4><p>${r.rituals}</p></div>
+        </div>
+      `;
+      document.getElementById('compare-cards').innerHTML = cardHTML(a) + cardHTML(b);
+    }
+
+    function renderStats() {
+      const trees = ['africa', 'oldworld', 'mesoamerica', 'andes', 'oceania'];
+      const treeRows = trees.map(t => {
+        const items = RELIGIONS.filter(r => r.tree === t);
+        const living = items.filter(r => r.status === 'elävä').length;
+        const extinct = items.length - living;
+        const pctL = (living / Math.max(1, items.length)) * 100;
+        return `
+          <div style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.76rem;margin-bottom:4px;">
+              <strong>${TREE_NAMES[t]}</strong>
+              <span class="tabular" style="color:var(--ink-muted);">${living} elävää / ${extinct} sammunutta</span>
+            </div>
+            <div style="height:12px;background:var(--c-extinct);border-radius:999px;overflow:hidden;display:flex;">
+              <div style="width:${pctL}%;background:var(--c-abrahamic);"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('stat-chart-trees').innerHTML = treeRows;
+
+      const worldData = [
+        { name: 'Kristinusko (kaikki haarat)', pct: 31, col: 'var(--c-abrahamic)' },
+        { name: 'Islam (Sunni & Shia)', pct: 25, col: '#24735a' },
+        { name: 'Uskonnottomat / sekulaarit', pct: 16, col: 'var(--c-extinct)' },
+        { name: 'Hindulaisuus', pct: 15, col: 'var(--c-dharmic)' },
+        { name: 'Buddhalaisuus', pct: 6.5, col: '#d98a2b' },
+        { name: 'Kansanuskonnot & alkuperäisperinteet', pct: 5.5, col: 'var(--c-africa)' },
+        { name: 'Muut (Sikhiläisyys, Juutalaisuus, Bahá\'í ym.)', pct: 1, col: 'var(--c-modern)' }
+      ];
+      document.getElementById('stat-chart-world').innerHTML = worldData.map(d => `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;margin-bottom:3px;">
+            <span>${d.name}</span>
+            <strong class="tabular">${d.pct} %</strong>
+          </div>
+          <div style="height:10px;background:var(--bg-surface-2);border-radius:999px;overflow:hidden;">
+            <div style="width:${(d.pct / 32) * 100}%;height:100%;background:${d.col};border-radius:999px;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. VIEW 5: TEEMAOPPAAT & 12 KYSYMYKSEN TIETOVISA
+    // =========================================================================
+    const THEMES = [
+      { icon: '⚖️', title: 'Kuolemanjälkeinen elämä', body: 'Kolme suurta päämallia: 1) Yksilöllinen tuomio (Muinais-Egyptin sydämen punnitus, Zarathustralaisuus, Aabrahamilaiset uskonnot), 2) Jälleensyntymisen kierto (Hindulaisuus, Buddhalaisuus, Jainalaisuus, Joruba), 3) Esivanhempien läsnäolo yhteisössä (Bantu, Kiina, Suomalais-ugrilainen).' },
+      { icon: '🌟', title: 'Aksiaaliaika (n. 600–400 eaa.)', body: 'Filosofi Karl Jaspersin nimeämä käännekohta, jolloin toisistaan riippumatta syntyivät maailman suuret eettiset perinteet: Buddha ja Mahavira Intiassa, Laozi ja Kungfutse Kiinassa, profeetat Israelissa ja filosofit Kreikassa.' },
+      { icon: '☀️', title: 'Aurinkokultit eri mantereilla', body: 'Aurinko nousi keskeiseksi jumaluudeksi toisistaan eristyneissä kulttuureissa: Egyptin Ra ja Aton, Stonehengen päivänseisaukset, Inkojen Inti, Atsteekkien Huitzilopochtli (Viides aurinko) ja Japanin Amaterasu.' },
+      { icon: '🌊', title: 'Vedenpaisumus- ja luomismyytit', body: 'Suuren tulvan kertomus löytyy jo Mesopotamian Gilgameš-eepoksesta (n. 2100 eaa.), Raamatun Nooasta, Intian Manu-myytistä sekä Amerikan alkuperäiskansoilta. Mayojen Popol Vuh kuvaa ihmisen luomisen maissista.' },
+      { icon: '🪨', title: 'Yleiset harhaluulot (Stonehenge & Kuolleiden kirja)', body: 'Kelttiläiset druidit EIVÄT rakentaneet Stonehengeä — he saapuivat Britanniaan yli 1 000 vuotta monumentin jälkeen. Muinais-Egyptin Kuolleiden kirja ei taas ollut yksi opinkappale kuten Raamattu, vaan yksilöllinen hautajaisloitsujen selviytymisopas.' },
+      { icon: '🕯️', title: 'Synkretismi — kun uskonnot sulautuvat', body: 'Uskonnot harvoin pysyvät täysin erillään: Atlantin orjakauppa yhdisti joruba-perinteen katolilaisuuteen (Vodou, Santería, Candomblé), Japanissa shintolaisuus ja buddhalaisuus elävät rinnakkain, ja Andeilla Pachamama sulautui katolilaisuuteen.' }
+    ];
+
+    const QUIZ = [
+      { q: '1. Kuka rakensi Stonehengen (n. 3100–1600 eaa.)?', opts: ['Kelttiläiset druidit', 'Neoliittisen kivikauden ja pronssikauden megaliittikulttuuri', 'Antiikin roomalaiset', 'Viikingit'], ans: 1, exp: 'Kelttiläiset druidit saapuivat Britanniaan vasta rautakaudella (n. 500 eaa.), yli 1 000 vuotta Stonehengen jälkeen.' },
+      { q: '2. Mikä Muinais-Egyptin Kuolleiden kirja oli alkuperäiseltä luonteeltaan?', opts: ['Yksi yhtenäinen pyhä opinkirja kuten Raamattu', 'Faarao Akhenatenin lakikokoelma', 'Yksilöllinen hautajaisloitsujen selviytymisopas tuonpuoleiseen', 'Kreikkalainen historiateos'], ans: 2, exp: 'Kuolleiden kirja ("Päivään astumisen kirja") kirjoitettiin papyrukselle auttamaan vainajaa läpäisemään sydämen punnituksen.' },
+      { q: '3. Mikä on maailman vanhin tunnettu monumentaalinen temppelikeskus (n. 9600 eaa.)?', opts: ['Stonehenge', 'Gizan pyramidit', 'Göbekli Tepe (Anatolia)', 'Teotihuacán'], ans: 2, exp: 'Göbekli Tepe rakennettiin Kaakkois-Anatoliassa jo n. 9600 eaa. — yli 6 000 vuotta ennen Stonehengeä.' },
+      { q: '4. Mikä faarao Akhenatenin Aton-uskonto (n. 1350 eaa.) oli?', opts: ['Lyhytkestoinen askel kohti yhden auringonkehräjumalan palvontaa', 'Mesopotamian zikkurat-kultti', 'Roomalainen mysteerikultti', 'Nubialainen leijonakultti'], ans: 0, exp: 'Akhenaten yritti korvata Egyptin monijumalaisuuden Atonin palvonnalla, mutta papisto palautti vanhat jumalat pian hänen kuolemansa jälkeen.' },
+      { q: '5. Mikä on maailman vanhin katkeamaton uskonnollinen ja kulttuurinen perinne?', opts: ['Antiikin Kreikan uskonto', 'Australian aboriginaalien Uniaika (Dreamtime)', 'Zarathustralaisuus', 'Atsteekkien aurinkokultti'], ans: 1, exp: 'Australian aboriginaalien Uniaika (Dreamtime) ulottuu yli 40 000 – 50 000 vuoden taakse.' },
+      { q: '6. Mitä atsteekkien "Viidennen auringon" kosmologia tarkoitti?', opts: ['Maailma oli tuhoutunut neljästi, ja nykyinen aurinko pysyi liikkeessä rituaalien avulla', 'Aurinko kiersi viittä pyramidia', 'Atsteekeilla oli viisi yhtäaikaista kuningasta', 'Maailma luotiin viidessä päivässä'], ans: 0, exp: 'Atsteekit uskoivat elävänsä viidennessä maailmanajassa, jonka jatkuminen vaati jatkuvaa kosmista tasapainoa.' },
+      { q: '7. Miten Vodou, Santería ja Candomblé syntyivät?', opts: ['Inkojen ja mayojen uskontojen yhdistyessä', 'Länsiafrikkalaisten perinteiden (mm. joruba) ja katolilaisuuden synkretisminä Amerikoissa', 'Buddhalaisuuden levitessä Etelä-Amerikkaan', 'Egyptin ja Kreikan yhdistyessä'], ans: 1, exp: 'Atlantin orjakauppa siirsi joruba- ja akan-perinteet Karibialle ja Brasiliaan, missä ne sulautuivat katolilaisuuteen.' },
+      { q: '8. Mistä uskonnosta sana "tabu" (tapu) on peräisin?', opts: ['Suomalais-ugrilaisesta muinaisuskosta', 'Polynesian Mana & Tapu -perinteestä', 'Mesopotamian nuolenpääkirjoituksesta', 'Jainalaisuudesta'], ans: 1, exp: 'Polynesialainen käsite tapu tarkoitti pyhää kieltoa tai rajoitusta, jolla suojeltiin pyhää voimaa (mana).' },
+      { q: '9. Mikä muinainen uskonto vaikutti merkittävästi käsityksiin taivaasta, helvetistä ja viimeisestä tuomiosta Lähi-idässä?', opts: ['Zarathustralaisuus (Persia)', 'Shintolaisuus (Japani)', 'Olmeekkien uskonto', 'Kelttiläinen muinaisusko'], ans: 0, exp: 'Persian zarathustralaisuuden opit hyvän ja pahan taistelusta sekä tuomiosta vaikuttivat syvästi aabrahamilaisiin uskontoihin.' },
+      { q: '10. Miten buddhalaisuus levisi Intiasta Kiinaan, Koreaan ja Japaniin?', opts: ['Atlantin yli merireittejä pitkin', 'Keski-Aasian Silkkitien kauppareittejä pitkin (100–600 jaa.)', 'Rooman sotaretkien mukana', 'Vasta 1800-luvulla'], ans: 1, exp: 'Mahayana-buddhalaisuus kulki kauppakaravaanien ja munkkien mukana Silkkitietä pitkin Itä-Aasiaan.' },
+      { q: '11. Mikä Andien jumaluus elää yhä vahvana synkretistisenä osana alueen katolilaisuutta?', opts: ['Quetzalcoatl', 'Pachamama (Äiti Maa)', 'Anubis', 'Apedemak'], ans: 1, exp: 'Vaikka inkojen valtionuskonto päättyi 1533, Äiti Maa Pachamaman kunnioitus elää yhä Andeilla.' },
+      { q: '12. Mikä uskonto syntyi 1500-luvulla Punjabissa hindulaisuuden ja islamin kohtaamisalueella, mutta on täysin itsenäinen yksijumalainen uskonto?', opts: ['Jainalaisuus', 'Sikhiläisyys', 'Manikealaisuus', 'Bahá\'í-uskonto'], ans: 1, exp: 'Guru Nanakin perustama sikhiläisyys korostaa yhden Jumalan palvontaa, kastittomuutta ja kaikille avointa Langar-ateriaa.' }
+    ];
+
+    let quizIdx = 0, quizScore = 0, quizAnswered = false;
+    let quizBest = parseInt(localStorage.getItem('atlas_quiz_best') || '0', 10);
+
+    function renderThemesAndQuiz() {
+      document.getElementById('themes-grid').innerHTML = THEMES.map((t, i) => `
+        <details class="atlas-card theme-card" ${i < 2 ? 'open' : ''}>
+          <summary><span>${t.icon} ${t.title}</span><span style="color:var(--accent-gold);font-size:0.8rem;">▾</span></summary>
+          <div class="theme-body">${t.body}</div>
+        </details>
+      `).join('');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const box = document.getElementById('quiz-content');
+      document.getElementById('quiz-best-badge').textContent = `Ennätys: ${quizBest} / ${QUIZ.length}`;
+      document.getElementById('quiz-score-badge').textContent = `Pisteet: ${quizScore} / ${QUIZ.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${(quizIdx / QUIZ.length) * 100}%`;
+
+      if (quizIdx >= QUIZ.length) {
+        if (quizScore > quizBest) {
+          quizBest = quizScore;
+          localStorage.setItem('atlas_quiz_best', String(quizBest));
+          document.getElementById('quiz-best-badge').textContent = `Ennätys: ${quizBest} / ${QUIZ.length}`;
+        }
+        box.innerHTML = `
+          <div style="text-align:center;padding:18px 0;">
+            <h3 style="font-size:1.35rem;margin-bottom:8px;">Visa suoritettu! 🎉</h3>
+            <p style="font-size:1rem;margin-bottom:16px;">Sait <strong>${quizScore} / ${QUIZ.length}</strong> oikein.</p>
+            <button class="btn-primary" onclick="restartQuiz()">🔄 Pelaa uudelleen</button>
+          </div>
+        `;
+        return;
+      }
+
+      const item = QUIZ[quizIdx];
+      quizAnswered = false;
+      box.innerHTML = `
+        <div style="font-weight:700;font-size:0.96rem;margin-bottom:12px;">${item.q}</div>
+        <div>
+          ${item.opts.map((o, i) => `<button class="quiz-opt" id="qopt-${i}" onclick="answerQuiz(${i})">${o}</button>`).join('')}
+        </div>
+        <div id="quiz-feedback" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:var(--bg-surface-2);border:1px solid var(--border-gold);"></div>
+      `;
+    }
+
+    function answerQuiz(choice) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = QUIZ[quizIdx];
+      const isRight = choice === item.ans;
+      if (isRight) quizScore++;
+
+      item.opts.forEach((_, i) => {
+        const b = document.getElementById(`qopt-${i}`);
+        b.disabled = true;
+        if (i === item.ans) b.classList.add('correct');
+        else if (i === choice) b.classList.add('wrong');
+      });
+
+      document.getElementById('quiz-score-badge').textContent = `Pisteet: ${quizScore} / ${QUIZ.length}`;
+      const fb = document.getElementById('quiz-feedback');
+      fb.style.display = 'block';
+      fb.innerHTML = `
+        <div style="font-weight:700;margin-bottom:4px;">${isRight ? '✅ Oikein!' : '❌ Ei aivan.'}</div>
+        <p style="font-size:0.86rem;margin-bottom:10px;">${item.exp}</p>
+        <button class="btn-primary" onclick="nextQuiz()">${quizIdx + 1 < QUIZ.length ? 'Seuraava kysymys →' : 'Näytä tulos'}</button>
+      `;
+    }
+
+    function nextQuiz() { quizIdx++; renderQuizQuestion(); }
+    function restartQuiz() { quizIdx = 0; quizScore = 0; renderQuizQuestion(); }
+
+    // =========================================================================
+    // 9. TIETOKORTTI (DETAIL DRAWER)
+    // =========================================================================
+    function copyShareLink(id) {
+      const shareUrl = `${location.origin}${location.pathname}#uskonto/${id}`;
+      const tmp = document.createElement('textarea');
+      tmp.value = shareUrl;
+      tmp.style.position = 'fixed';
+      tmp.style.opacity = '0';
+      document.body.appendChild(tmp);
+      tmp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Suora linkki kopioitu leikepöydälle!');
+      } catch (e) {
+        showToast('Linkin kopiointi epäonnistui.');
+      }
+      document.body.removeChild(tmp);
+    }
+
+    function openDetail(id, updateHash = true) {
+      const r = R_MAP[id];
+      if (!r) return;
+      if (updateHash) history.replaceState(null, '', `#uskonto/${id}`);
+
+      const c = CAT_VAR[r.group];
+      document.getElementById('d-badges').innerHTML = `
+        <span class="badge" style="background:${c};color:#fff;">${TREE_NAMES[r.tree]}</span>
+        <span class="badge" style="background:var(--bg-page);border:1px solid var(--border-soft);color:var(--ink-secondary);">${r.status === 'sammunut' ? 'Sammunut muinaishaara' : 'Elävä perinne'}</span>
+      `;
+      document.getElementById('d-title').textContent = `${r.icon} ${r.name}`;
+      document.getElementById('d-era').textContent = `Ajoitus: ${fmtRange(r.startYear, r.endYear)}`;
+      document.getElementById('d-region').textContent = `📍 ${r.region}`;
+      document.getElementById('d-adherents').textContent = `👥 ${r.approxAdherents}`;
+
+      document.getElementById('d-compare-btn').onclick = () => compareFromDrawer(r.id);
+      document.getElementById('d-copy-btn').onclick = () => copyShareLink(r.id);
+
+      document.getElementById('d-summary').textContent = r.summary;
+      document.getElementById('d-deities').textContent = r.deitiesOrConcepts;
+      document.getElementById('d-texts').textContent = r.sacredTexts;
+      document.getElementById('d-afterlife').textContent = r.afterlife;
+      document.getElementById('d-rituals').textContent = r.rituals;
+      document.getElementById('d-facts').innerHTML = (r.keyFacts || []).map(f => `<li>${f}</li>`).join('');
+
+      const pw = document.getElementById('d-parents-wrap');
+      if (r.parents.length) {
+        pw.style.display = 'block';
+        document.getElementById('d-parents').innerHTML = r.parents.map(pid => {
+          const p = R_MAP[pid];
+          return p ? `<button class="link-chip" onclick="openDetail('${p.id}', true)">← ${p.icon} ${p.short}</button>` : '';
+        }).join('');
+      } else pw.style.display = 'none';
+
+      const children = RELIGIONS.filter(x => x.parents.includes(r.id));
+      const cw = document.getElementById('d-children-wrap');
+      if (children.length) {
+        cw.style.display = 'block';
+        document.getElementById('d-children').innerHTML = children.map(ch =>
+          `<button class="link-chip" onclick="openDetail('${ch.id}', true)">${ch.icon} ${ch.short} →</button>`
+        ).join('');
+      } else cw.style.display = 'none';
+
+      const infs = ALL_INFLUENCES.filter(i => i.from === r.id || i.to === r.id);
+      const iw = document.getElementById('d-influences-wrap');
+      if (infs.length) {
+        iw.style.display = 'block';
+        document.getElementById('d-influences').innerHTML = infs.map(i => {
+          const other = R_MAP[i.from === r.id ? i.to : i.from];
+          const dir = i.from === r.id ? '→' : '←';
+          return other ? `<button class="link-chip" onclick="openDetail('${other.id}', true)" title="${i.desc}">${dir} ${other.icon} ${other.short} (${i.desc})</button>` : '';
+        }).join('');
+      } else iw.style.display = 'none';
+
+      document.getElementById('drawer-overlay').classList.add('open');
+      document.getElementById('detail-drawer').classList.add('open');
+      document.getElementById('detail-drawer').setAttribute('aria-hidden', 'false');
+    }
+
+    function closeDetail() {
+      document.getElementById('drawer-overlay').classList.remove('open');
+      document.getElementById('detail-drawer').classList.remove('open');
+      document.getElementById('detail-drawer').setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDetail();
+        closePosterLightbox();
+      }
+    });
+
+    // =========================================================================
+    // 10. JULISTESTUDIO: 10 TAITEELLISTA SVG-JULISTEMALLIA + 4K PNG / SVG VIENTI
+    // =========================================================================
+    const POSTER_STYLES = [
+      {
+        id: '01-pergamentti', num: '01', name: 'Antiikkinen Pergamenttiatlas',
+        desc: '1800-luvun tietosanakirjatyyli, lämmin pergamentti, koristeelliset kulmakiehkurat, seepia, oliivinvihreä ja kulta.',
+        bg1: '#f6ecd6', bg2: '#e5d3b0', frame: '#8a622a', frame2: '#b5832e', ink: '#2b1e12', muted: '#6b533b',
+        nodeBg: '#fbf5e6', bannerBg: '#e8d7b6', fontHead: 'Georgia, serif', fontBody: 'Georgia, serif',
+        pattern: 'parchment', nodeRx: 9,
+        colors: { root: '#4a3520', africa: '#a66b1e', abrahamic: '#3a6b48', dharmic: '#b8621c', eastasia: '#9c3629', extinct: '#735f4d', mesoamerica: '#266b66', andes: '#693c6e', oceania: '#2e557d', modern: '#5b4b82' }
+      },
+      {
+        id: '02-yotaivas-artdeco', num: '02', name: 'Kultainen Yötaivas (Art Deco)',
+        desc: 'Syvä tummansininen tähtitaivas, kiiltävät kultaviivat, geometriset Art Deco -kulmakehykset ja tähtikuviot.',
+        bg1: '#0b1222', bg2: '#050812', frame: '#e0b354', frame2: '#8c6927', ink: '#f5ebd6', muted: '#b5a382',
+        nodeBg: '#121c33', bannerBg: '#10182b', fontHead: 'Georgia, serif', fontBody: 'system-ui, sans-serif',
+        pattern: 'artdeco', nodeRx: 3,
+        colors: { root: '#8c6927', africa: '#e6a93c', abrahamic: '#4eb37a', dharmic: '#f09a3e', eastasia: '#e05a4a', extinct: '#9c8a78', mesoamerica: '#3db8b2', andes: '#b56dba', oceania: '#5293d6', modern: '#9a86d4' }
+      },
+      {
+        id: '03-kuparipiirros', num: '03', name: 'Kasvitieteellinen Kuparipiirros',
+        desc: 'Vanha luonnontieteellinen kaiverrus luonnonvalkoisella paperilla, hienot viivapiirrokset, salvianvihreä ja terrakotta.',
+        bg1: '#f9f7f1', bg2: '#efeae0', frame: '#4a5c4e', frame2: '#a85a42', ink: '#262b27', muted: '#5f6961',
+        nodeBg: '#fdfcf8', bannerBg: '#f0ece2', fontHead: 'Georgia, serif', fontBody: 'Georgia, serif',
+        pattern: 'botanical', nodeRx: 14,
+        colors: { root: '#3d473e', africa: '#a66b38', abrahamic: '#4a7054', dharmic: '#b8633e', eastasia: '#a34438', extinct: '#6e6a63', mesoamerica: '#3b736c', andes: '#734a6d', oceania: '#3d617d', modern: '#5c5478' }
+      },
+      {
+        id: '04-bauhaus', num: '04', name: 'Sveitsiläinen Modernismi (Bauhaus)',
+        desc: 'Rohkea graafinen ruudukko, selkeät geometriset solmut, kermanvalkoinen, sinooperinpunainen, koboltinsininen ja okra.',
+        bg1: '#f5f0e1', bg2: '#f0e9d6', frame: '#1a1a1a', frame2: '#d13423', ink: '#141414', muted: '#4f4d46',
+        nodeBg: '#ffffff', bannerBg: '#141414', bannerInk: '#f5f0e1', fontHead: 'system-ui, sans-serif', fontBody: 'system-ui, sans-serif',
+        pattern: 'bauhaus', nodeRx: 0,
+        colors: { root: '#1a1a1a', africa: '#d99b1e', abrahamic: '#1f5299', dharmic: '#d13423', eastasia: '#b8291d', extinct: '#5e5b52', mesoamerica: '#1e7874', andes: '#633273', oceania: '#1b4785', modern: '#444444' }
+      },
+      {
+        id: '05-ukiyo-e', num: '05', name: 'Japanilainen Puupiirros (Ukiyo-e)',
+        desc: 'Preussinsininen, karmiininpunainen, riisipaperin sävy, tyylitelty aaltokuviointi (Seigaiha) ja punainen aurinkosymboli.',
+        bg1: '#f2ead9', bg2: '#e6dac3', frame: '#1e3a5f', frame2: '#b8292f', ink: '#1a2433', muted: '#4f5d6e',
+        nodeBg: '#f9f4e8', bannerBg: '#1e3a5f', bannerInk: '#f7f1e3', fontHead: 'Georgia, serif', fontBody: 'Georgia, serif',
+        pattern: 'ukiyoe', nodeRx: 6,
+        colors: { root: '#1e3a5f', africa: '#b57b28', abrahamic: '#2b5e4e', dharmic: '#c95c24', eastasia: '#b8292f', extinct: '#635c54', mesoamerica: '#25616e', andes: '#6b3b63', oceania: '#1e3a5f', modern: '#4d4670' }
+      },
+      {
+        id: '06-kasikirjoitus', num: '06', name: 'Keskiaikainen Käsikirjoitus',
+        desc: 'Loistokäsikirjoituksen tyyli, kuninkaallinen purppura, lapislatsuli, lehtikultareunukset ja juhlavat serif-otsikot.',
+        bg1: '#f4ecd8', bg2: '#e8dbc0', frame: '#c9972c', frame2: '#4d1f59', ink: '#26182b', muted: '#5e4766',
+        nodeBg: '#fcf7eb', bannerBg: '#27356e', bannerInk: '#f7e5b7', fontHead: 'Georgia, serif', fontBody: 'Georgia, serif',
+        pattern: 'manuscript', nodeRx: 8,
+        colors: { root: '#4d1f59', africa: '#b57e1f', abrahamic: '#1f5c43', dharmic: '#c2591f', eastasia: '#9c222e', extinct: '#6b5966', mesoamerica: '#1e696b', andes: '#63266e', oceania: '#27356e', modern: '#4d3b7d' }
+      },
+      {
+        id: '07-sinikopio', num: '07', name: 'Arkkitehdin Sinikopio (Blueprint)',
+        desc: 'Tekninen syanotypia-sinikopio, tarkka koordinaattiruudukko, valkoiset ja syaanit mittaviivat sekä tekninen nimiö.',
+        bg1: '#123863', bg2: '#0b2545', frame: '#99dcff', frame2: '#4aa3df', ink: '#eef8ff', muted: '#9cc7e6',
+        nodeBg: '#103157', bannerBg: '#0d294a', fontHead: 'ui-monospace, monospace', fontBody: 'ui-monospace, monospace',
+        pattern: 'blueprint', nodeRx: 2,
+        colors: { root: '#5bb8f5', africa: '#ffd166', abrahamic: '#72efdd', dharmic: '#ff9f68', eastasia: '#ff758f', extinct: '#a9c9e3', mesoamerica: '#56cfe1', andes: '#c792ea', oceania: '#80ffdb', modern: '#b8c0ff' }
+      },
+      {
+        id: '08-koodeksi', num: '08', name: 'Mesoamerikan & Andien Koodeksi',
+        desc: 'Porrastetut maya/inka-tyyliset geometriset reunukset, turkoosi, jade, vulkaaninen kivi ja kulta.',
+        bg1: '#23201d', bg2: '#171513', frame: '#2da89c', frame2: '#d49d35', ink: '#f2eadc', muted: '#b5a894',
+        nodeBg: '#2e2a26', bannerBg: '#1d3b38', fontHead: 'Georgia, serif', fontBody: 'system-ui, sans-serif',
+        pattern: 'codex', nodeRx: 3,
+        colors: { root: '#8c692b', africa: '#d9982e', abrahamic: '#429e6e', dharmic: '#de7c2c', eastasia: '#cc4b37', extinct: '#918373', mesoamerica: '#2da89c', andes: '#a65ea8', oceania: '#3f84bd', modern: '#8c78bd' }
+      },
+      {
+        id: '09-okrakangas', num: '09', name: 'Afrikan Okrakangas',
+        desc: 'Lämmin savannin okra, poltettu sienna, syvä eebenpuu ja geometrinen tekstiilikuvioitu kehys.',
+        bg1: '#e8c488', bg2: '#d4a35d', frame: '#261810', frame2: '#9c3c1c', ink: '#21140d', muted: '#573826',
+        nodeBg: '#f5e1bc', bannerBg: '#261810', bannerInk: '#f5e1bc', fontHead: 'Georgia, serif', fontBody: 'system-ui, sans-serif',
+        pattern: 'ochre', nodeRx: 6,
+        colors: { root: '#261810', africa: '#9c3c1c', abrahamic: '#2c5938', dharmic: '#b54c18', eastasia: '#8a2319', extinct: '#5c4636', mesoamerica: '#1e5c57', andes: '#5e2b5c', oceania: '#22466b', modern: '#4d3a66' }
+      },
+      {
+        id: '10-skandinaavinen', num: '10', name: 'Skandinaavinen Museominimalismi',
+        desc: 'Erittäin tyylikäs pohjoismainen galleriajuliste, pehmeä alabasteri, hiilenharmaa typografia, murrettu salvia ja hiekka.',
+        bg1: '#f5f4f0', bg2: '#eceae3', frame: '#383a36', frame2: '#8a9688', ink: '#242623', muted: '#6b6e68',
+        nodeBg: '#ffffff', bannerBg: '#eceae3', fontHead: 'system-ui, sans-serif', fontBody: 'system-ui, sans-serif',
+        pattern: 'scandi', nodeRx: 12,
+        colors: { root: '#383a36', africa: '#b58d52', abrahamic: '#5e7d67', dharmic: '#bd7c4d', eastasia: '#a65850', extinct: '#7d7a72', mesoamerica: '#4f7d7a', andes: '#7a5c7d', oceania: '#526f8a', modern: '#6c6482' }
+      }
+    ];
+
+    const posterState = {
+      scope: 'all',        // 'all' | 'oldworld' | 'americas_africa'
+      orient: 'portrait',  // 'portrait' | 'landscape'
+      activeStyleId: null,
+      lbZoom: 1
+    };
+
+    function setPosterScope(s) {
+      posterState.scope = s;
+      ['all', 'oldworld', 'americas_africa'].forEach(k => document.getElementById(`p-scope-${k}`).classList.toggle('active', k === s));
+      renderPosterGallery();
+    }
+
+    function setPosterOrient(o) {
+      posterState.orient = o;
+      ['portrait', 'landscape'].forEach(k => document.getElementById(`p-orient-${k}`).classList.toggle('active', k === o));
+      renderPosterGallery();
+    }
+
+    function escXML(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function buildPosterSVG(style, scope, orient) {
+      const W = orient === 'portrait' ? 1200 : 1600;
+      const H = orient === 'portrait' ? 1600 : 1200;
+      const pid = `pat_${style.id}_${orient}`;
+      const gid = `grad_${style.id}_${orient}`;
+
+      // Suodatetaan valitut uskonnot
+      let nodes = RELIGIONS.filter(r => {
+        if (r.tree === 'root') return true;
+        if (scope === 'all') return true;
+        if (scope === 'oldworld') return r.tree === 'oldworld';
+        return r.tree === 'africa' || r.tree === 'mesoamerica' || r.tree === 'andes' || r.tree === 'oceania';
+      });
+
+      const scopeTitle = scope === 'all' ? 'MAAILMAN USKONTOJEN SUKUPUUT' :
+                         scope === 'oldworld' ? 'VANHAN MAAILMAN SUURI SUKUPUU' :
+                         'AFRIKAN, AMERIKKOJEN & OSEANIAN PUUT';
+      const scopeSub = scope === 'all' ? 'Viisi itsenäistä uskontopuuta — esihistoriasta nykyaikaan (46 perinnettä)' :
+                       scope === 'oldworld' ? 'Lähi-idän, Euroopan, Intian ja Itä-Aasian elävät ja sammuneet perinteet' :
+                       'Afrikan, Mesoamerikan, Andien, Oseanian ja Pohjois-Amerikan itsenäiset juuret';
+
+      // Koordinaattien uudelleenskaalaus julisteen sisäalueelle
+      const padL = 118, padR = 64, padT = 175, padB = 155;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Lasketaan x-rajoitus valituille solmuille (ilman root-solmua, joka keskitetään)
+      const nonRoot = nodes.filter(n => n.tree !== 'root');
+      let minX = Math.min(...nonRoot.map(n => n.x));
+      let maxX = Math.max(...nonRoot.map(n => n.x));
+      if (maxX - minX < 100) { minX -= 100; maxX += 100; }
+
+      const mapPos = n => {
+        if (n.tree === 'root') {
+          return { x: padL + plotW / 2, y: padT + plotH - 18 };
+        }
+        const nx = padL + ((n.x - minX) / (maxX - minX)) * plotW;
+        const ny = padT + ((n.y - 80) / (985 - 80)) * (plotH - 24);
+        return { x: nx, y: ny };
+      };
+
+      const posMap = Object.fromEntries(nodes.map(n => [n.id, mapPos(n)]));
+
+      // Taustakuviot tyyleittäin
+      let patternDef = '';
+      let patternOverlay = '';
+      if (style.pattern === 'artdeco') {
+        patternDef = `<pattern id="${pid}" width="120" height="120" patternUnits="userSpaceOnUse">
+          <circle cx="18" cy="24" r="1.1" fill="#f5d98e" opacity="0.45"/>
+          <circle cx="88" cy="46" r="1.4" fill="#f5d98e" opacity="0.35"/>
+          <circle cx="52" cy="96" r="0.9" fill="#ffffff" opacity="0.3"/>
+          <path d="M0 60 L60 0 L120 60 L60 120 Z" fill="none" stroke="${style.frame}" stroke-opacity="0.06" stroke-width="1"/>
+        </pattern>`;
+        patternOverlay = `<rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
+      } else if (style.pattern === 'blueprint') {
+        patternDef = `<pattern id="${pid}" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#99dcff" stroke-opacity="0.16" stroke-width="0.8"/>
+          <path d="M 200 0 L 0 0 0 200" fill="none" stroke="#99dcff" stroke-opacity="0.3" stroke-width="1.2"/>
+        </pattern>`;
+        patternOverlay = `<rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
+      } else if (style.pattern === 'ukiyoe') {
+        patternDef = `<pattern id="${pid}" width="60" height="30" patternUnits="userSpaceOnUse">
+          <path d="M0 30 A30 30 0 0 1 60 30 M10 30 A20 20 0 0 1 50 30 M20 30 A10 10 0 0 1 40 30" fill="none" stroke="#1e3a5f" stroke-opacity="0.1" stroke-width="1.2"/>
+        </pattern>`;
+        patternOverlay = `<rect width="${W}" height="${H}" fill="url(#${pid})"/>
+          <circle cx="${W - 140}" cy="112" r="42" fill="#b8292f" opacity="0.85"/>`;
+      } else if (style.pattern === 'bauhaus') {
+        patternOverlay = `
+          <rect x="28" y="28" width="22" height="${H - 56}" fill="#d13423" opacity="0.9"/>
+          <rect x="${W - 50}" y="28" width="22" height="140" fill="#1f5299" opacity="0.9"/>
+          <circle cx="${W - 39}" cy="${H - 70}" r="18" fill="#d99b1e"/>`;
+      } else if (style.pattern === 'codex') {
+        patternDef = `<pattern id="${pid}" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M0 24 H12 V12 H24 V24 H36 V36 H48" fill="none" stroke="${style.frame}" stroke-opacity="0.08" stroke-width="1.5"/>
+        </pattern>`;
+        patternOverlay = `<rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
+      } else if (style.pattern === 'ochre') {
+        patternDef = `<pattern id="${pid}" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M0 28 L28 0 L56 28 L28 56 Z" fill="none" stroke="#261810" stroke-opacity="0.07" stroke-width="1.5"/>
+        </pattern>`;
+        patternOverlay = `<rect width="${W}" height="${H}" fill="url(#${pid})"/>`;
+      }
+
+      // Koristekehykset
+      const corners = `
+        <rect x="22" y="22" width="${W - 44}" height="${H - 44}" fill="none" stroke="${style.frame}" stroke-width="3.2" rx="${style.nodeRx}"/>
+        <rect x="32" y="32" width="${W - 64}" height="${H - 64}" fill="none" stroke="${style.frame2}" stroke-width="1.2" rx="${Math.max(0, style.nodeRx - 2)}"/>
+        <circle cx="32" cy="32" r="6" fill="${style.frame}"/>
+        <circle cx="${W - 32}" cy="32" r="6" fill="${style.frame}"/>
+        <circle cx="32" cy="${H - 32}" r="6" fill="${style.frame}"/>
+        <circle cx="${W - 32}" cy="${H - 32}" r="6" fill="${style.frame}"/>
+      `;
+
+      // Aikajanaviivat vasemmalla
+      const eras = [
+        { y: padT + 20, lbl: '1500 – 2026' },
+        { y: padT + plotH * 0.22, lbl: '500 – 1500 jaa.' },
+        { y: padT + plotH * 0.44, lbl: 'n. 0' },
+        { y: padT + plotH * 0.64, lbl: '1500 – 500 eaa.' },
+        { y: padT + plotH * 0.82, lbl: '3500 – 2000 eaa.' },
+        { y: padT + plotH - 18, lbl: 'Esihistoria' }
+      ];
+      const eraSVG = eras.map(e => `
+        <line x1="${padL - 12}" y1="${e.y}" x2="${W - padR + 10}" y2="${e.y}" stroke="${style.frame2}" stroke-opacity="0.28" stroke-dasharray="5 7" stroke-width="1"/>
+        <text x="${padL - 18}" y="${e.y + 4}" text-anchor="end" font-family="${style.fontBody}" font-size="11" font-weight="700" fill="${style.muted}">${e.lbl}</text>
+      `).join('');
+
+      // Oksat (polveutumisviivat)
+      const nodeIds = new Set(nodes.map(n => n.id));
+      let edgesSVG = '';
+      nodes.forEach(child => {
+        const cp = posMap[child.id];
+        child.parents.forEach(pid => {
+          if (!nodeIds.has(pid)) return;
+          const pp = posMap[pid];
+          const midY = (pp.y + cp.y) / 2;
+          const col = style.colors[child.group] || style.frame;
+          const dash = child.status === 'sammunut' ? 'stroke-dasharray="5 3"' : '';
+          edgesSVG += `<path d="M ${pp.x} ${pp.y - 12} C ${pp.x} ${midY}, ${cp.x} ${midY}, ${cp.x} ${cp.y + 12}" fill="none" stroke="${col}" stroke-width="${child.status === 'sammunut' ? 1.8 : 2.6}" stroke-opacity="0.72" ${dash}/>`;
+        });
+      });
+
+      // Solmut
+      const compact = scope === 'all' && orient === 'portrait';
+      let nodesSVG = '';
+      nodes.forEach(n => {
+        const p = posMap[n.id];
+        const col = style.colors[n.group] || style.frame;
+        const isRoot = n.tree === 'root';
+        const bw = isRoot ? Math.min(460, plotW * 0.65) : (compact ? 104 : 126);
+        const bh = isRoot ? 34 : (compact ? 30 : 34);
+        const fs1 = isRoot ? 13 : (compact ? 9.2 : 10.4);
+        const fs2 = isRoot ? 9.5 : (compact ? 7.6 : 8.4);
+        const fillBox = isRoot ? col : style.nodeBg;
+        const txtCol1 = isRoot ? '#ffffff' : style.ink;
+        const txtCol2 = isRoot ? '#e8e0d0' : style.muted;
+        const dash = n.status === 'sammunut' ? 'stroke-dasharray="4 2"' : '';
+
+        nodesSVG += `
+          <g>
+            <rect x="${p.x - bw / 2}" y="${p.y - bh / 2}" width="${bw}" height="${bh}" rx="${style.nodeRx}" fill="${fillBox}" stroke="${col}" stroke-width="${isRoot ? 2 : 1.8}" ${dash}/>
+            ${!isRoot ? `<rect x="${p.x - bw / 2}" y="${p.y - bh / 2}" width="5" height="${bh}" rx="2" fill="${col}"/>` : ''}
+            <text x="${isRoot ? p.x : p.x + 2}" y="${p.y - 1}" text-anchor="middle" font-family="${style.fontBody}" font-size="${fs1}" font-weight="700" fill="${txtCol1}">${escXML(n.short)}</text>
+            <text x="${isRoot ? p.x : p.x + 2}" y="${p.y + (compact ? 9.5 : 11)}" text-anchor="middle" font-family="${style.fontBody}" font-size="${fs2}" fill="${txtCol2}">${escXML((n.status === 'sammunut' ? '✕ ' : '') + fmtRange(n.startYear, n.endYear))}</text>
+          </g>
+        `;
+      });
+
+      // Otsikkobanneri
+      const bInk = style.bannerInk || style.ink;
+      const bannerSVG = `
+        <g>
+          <rect x="${W / 2 - 360}" y="46" width="720" height="84" rx="${style.nodeRx}" fill="${style.bannerBg}" stroke="${style.frame}" stroke-width="2"/>
+          <text x="${W / 2}" y="82" text-anchor="middle" font-family="${style.fontHead}" font-size="25" font-weight="700" letter-spacing="2" fill="${bInk}">${scopeTitle}</text>
+          <text x="${W / 2}" y="108" text-anchor="middle" font-family="${style.fontBody}" font-size="12.5" font-style="italic" fill="${bInk}" opacity="0.85">${scopeSub}</text>
+        </g>
+      `;
+
+      // Alareunan värikoodattu selite + kompassiruusu
+      const legendItems = [
+        { k: 'africa', l: 'Afrikka' },
+        { k: 'abrahamic', l: 'Aabrahamilaiset' },
+        { k: 'dharmic', l: 'Dharmiset' },
+        { k: 'eastasia', l: 'Itä-Aasia' },
+        { k: 'extinct', l: 'Sammuneet (katkoviiva)' },
+        { k: 'mesoamerica', l: 'Mesoamerikka' },
+        { k: 'andes', l: 'Andit' },
+        { k: 'oceania', l: 'Oseania & P-Amerikka' }
+      ];
+      const legStartX = 68;
+      const legStep = (W - 220) / legendItems.length;
+      const legendSVG = legendItems.map((it, idx) => {
+        const lx = legStartX + idx * legStep;
+        return `
+          <circle cx="${lx}" cy="${H - 64}" r="6" fill="${style.colors[it.k]}"/>
+          <text x="${lx + 11}" y="${H - 60}" font-family="${style.fontBody}" font-size="11" font-weight="600" fill="${style.ink}">${it.l}</text>
+        `;
+      }).join('');
+
+      const compassSVG = `
+        <g transform="translate(${W - 88}, ${H - 72})">
+          <circle cx="0" cy="0" r="22" fill="none" stroke="${style.frame}" stroke-width="1.2"/>
+          <path d="M0,-24 L4,-4 L24,0 L4,4 L0,24 L-4,4 L-24,0 L-4,-4 Z" fill="${style.frame2}" stroke="${style.frame}" stroke-width="0.8"/>
+          <circle cx="0" cy="0" r="3" fill="${style.bg1}"/>
+        </g>
+      `;
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">
+        <defs>
+          <radialGradient id="${gid}" cx="50%" cy="45%" r="68%">
+            <stop offset="0%" stop-color="${style.bg1}"/>
+            <stop offset="100%" stop-color="${style.bg2}"/>
+          </radialGradient>
+          ${patternDef}
+        </defs>
+        <rect width="${W}" height="${H}" fill="url(#${gid})"/>
+        ${patternOverlay}
+        ${corners}
+        ${bannerSVG}
+        ${eraSVG}
+        ${edgesSVG}
+        ${nodesSVG}
+        <line x1="56" y1="${H - 96}" x2="${W - 56}" y2="${H - 96}" stroke="${style.frame}" stroke-opacity="0.4" stroke-width="1.2"/>
+        ${legendSVG}
+        ${compassSVG}
+        <text x="62" y="${H - 38}" font-family="${style.fontBody}" font-size="10" fill="${style.muted}">Malli ${style.num}: ${escXML(style.name)} — Maailman uskontojen sukupuut (Historiallinen atlas)</text>
+      </svg>`;
+    }
+
+    function renderPosterGallery() {
+      const grid = document.getElementById('poster-grid');
+      if (!grid) return;
+      grid.innerHTML = POSTER_STYLES.map(s => {
+        const svgStr = buildPosterSVG(s, posterState.scope, posterState.orient);
+        return `
+          <article class="atlas-card poster-card">
+            <div class="poster-preview-wrap" onclick="openPosterLightbox('${s.id}')" title="Avaa suuri esikatselu">
+              ${svgStr}
+            </div>
+            <div class="poster-card-body">
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+                  <h3 style="font-size:0.95rem;">${s.num}. ${s.name}</h3>
+                  <span class="badge" style="background:var(--bg-surface-2);border:1px solid var(--border-soft);color:var(--ink-muted);">${posterState.orient === 'portrait' ? '3:4' : '4:3'}</span>
+                </div>
+                <p style="font-size:0.78rem;color:var(--ink-secondary);">${s.desc}</p>
+              </div>
+              <div class="poster-actions">
+                <button class="btn-outline" onclick="openPosterLightbox('${s.id}')">🔍 Esikatsele</button>
+                <button class="btn-primary" onclick="downloadPosterPNG('${s.id}')">⬇ PNG (4K)</button>
+                <button class="btn-outline" onclick="downloadPosterSVG('${s.id}')">⬇ SVG</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPosterLightbox(styleId) {
+      const style = POSTER_STYLES.find(s => s.id === styleId);
+      if (!style) return;
+      posterState.activeStyleId = styleId;
+      posterState.lbZoom = 1;
+      document.getElementById('lb-title').textContent = `${style.num}. ${style.name}`;
+      document.getElementById('lb-meta').textContent = posterState.orient === 'portrait' ? 'Pysty 3:4 (2400×3200 px)' : 'Vaaka 4:3 (3200×2400 px)';
+      const canvas = document.getElementById('lb-canvas');
+      canvas.innerHTML = buildPosterSVG(style, posterState.scope, posterState.orient);
+      canvas.style.transform = 'scale(1)';
+      document.getElementById('poster-lightbox').classList.add('open');
+    }
+
+    function closePosterLightbox() {
+      const lb = document.getElementById('poster-lightbox');
+      if (lb) lb.classList.remove('open');
+    }
+
+    function zoomLightbox(factor) {
+      posterState.lbZoom = Math.max(0.5, Math.min(2.6, posterState.lbZoom * factor));
+      document.getElementById('lb-canvas').style.transform = `scale(${posterState.lbZoom})`;
+    }
+
+    function resetLightboxZoom() {
+      posterState.lbZoom = 1;
+      document.getElementById('lb-canvas').style.transform = 'scale(1)';
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function downloadPosterSVG(styleId) {
+      const style = POSTER_STYLES.find(s => s.id === styleId);
+      if (!style) return;
+      const svgStr = buildPosterSVG(style, posterState.scope, posterState.orient);
+      const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      triggerDownload(url, `uskontojen-sukupuu-${style.id}-${posterState.orient}.svg`);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`SVG-juliste (${style.name}) ladattu!`);
+    }
+
+    function downloadPosterPNG(styleId) {
+      const style = POSTER_STYLES.find(s => s.id === styleId);
+      if (!style) return;
+      showToast('Renderöidään 4K PNG -julistetta...');
+      const svgStr = buildPosterSVG(style, posterState.scope, posterState.orient);
+      const outW = posterState.orient === 'portrait' ? 2400 : 3200;
+      const outH = posterState.orient === 'portrait' ? 3200 : 2400;
+
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, outW, outH);
+        URL.revokeObjectURL(url);
+        try {
+          const pngUrl = canvas.toDataURL('image/png');
+          triggerDownload(pngUrl, `uskontojen-sukupuu-${style.id}-${posterState.orient}-4k.png`);
+          showToast(`4K PNG (${outW}×${outH} px) ladattu!`);
+        } catch (err) {
+          showToast('PNG-vienti epäonnistui selaimessa — kokeile SVG-latausta.');
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        showToast('Kuvan renderöinti epäonnistui.');
+      };
+      img.src = url;
+    }
+
+    function downloadActivePosterPNG() { if (posterState.activeStyleId) downloadPosterPNG(posterState.activeStyleId); }
+    function downloadActivePosterSVG() { if (posterState.activeStyleId) downloadPosterSVG(posterState.activeStyleId); }
+
+    function printActivePoster() {
+      const style = POSTER_STYLES.find(s => s.id === posterState.activeStyleId);
+      if (!style) return;
+      document.getElementById('print-poster-container').innerHTML = buildPosterSVG(style, posterState.scope, posterState.orient);
+      window.print();
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderTree();
+      initCompareSelects();
+      renderThemesAndQuiz();
+      handleHashRoute();
+    });
+  </script>
+</body>
+</html>
